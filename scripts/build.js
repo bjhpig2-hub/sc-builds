@@ -97,7 +97,7 @@ B.forEach((b, i) => fs.writeFileSync(path.join(dir, b.id + '.html'), page(b, i))
 
 /* 3) sitemap.xml */
 const today = new Date(), d = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-const langs = ['en', 'zh-CN', 'zh-TW', 'ru', 'de', 'fr', 'pl', 'es', 'pt'];
+const langs = ['en', 'zh-CN', 'zh-TW', 'ru', 'de', 'fr', 'pl', 'es', 'pt', 'vi'];
 const alt = ['<xhtml:link rel="alternate" hreflang="ko" href="' + SITE + '"/>', ...langs.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}?lang=${l}"/>`), '<xhtml:link rel="alternate" hreflang="x-default" href="' + SITE + '"/>'].join('');
 const urls = [`<url><loc>${SITE}</loc><lastmod>${d}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>${alt}</url>`,
   ...langs.map(l => `<url><loc>${SITE}?lang=${l}</loc><lastmod>${d}</lastmod><priority>0.8</priority>${alt}</url>`),
