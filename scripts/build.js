@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 <section><h2>다른 ${R[b.r]} 빌드</h2><ul class="rel">${related.map(o => `<li><a href="${o.x.id}.html">${esc(KO.builds[o.k].n)}<small>${vsTxt(o.x)} · ${D[o.x.d]}</small></a></li>`).join('')}</ul></section>
 <a class="back" href="../">← 전체 빌드 목록과 용어 사전 보기</a>
 </main>
-<footer><div class="wrap"><nav><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://bomnalnote.com/#contact">문의</a></nav>스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다. 스타크래프트: 리마스터(브루드워) 기준이며 인구수 타이밍은 맵과 상황에 따라 1~2 정도 달라질 수 있습니다.</div></footer>
+<footer><div class="wrap"><nav><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://bomnalnote.com/terms.html">이용약관</a><a href="https://bomnalnote.com/notes/starcraft-race-guide.html">종족 고르는 법</a><a href="https://bomnalnote.com/#contact">문의</a></nav>스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다. 스타크래프트: 리마스터(브루드워) 기준이며 인구수 타이밍은 맵과 상황에 따라 1~2 정도 달라질 수 있습니다.</div></footer>
 </body>
 </html>
 `;
