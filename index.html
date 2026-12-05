@@ -7,7 +7,7 @@
 <meta name="description" content="스타크래프트 리마스터(브루드워) 초보자를 위한 빌드 정리. 테란·저그·프로토스 14개 빌드의 인구수별 순서, 장점과 단점, 초보 팁, 용어 사전을 한눈에. 11개 언어 지원.">
 <link rel="canonical" href="https://sc.bomnalnote.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#12111b">
+<meta name="theme-color" content="#05080f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312111b'/%3E%3Ccircle cx='22' cy='26' r='9' fill='%235fb0ff'/%3E%3Ccircle cx='42' cy='26' r='9' fill='%23d067e0'/%3E%3Ccircle cx='32' cy='44' r='9' fill='%23f2c150'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="ko" href="https://sc.bomnalnote.com/">
 <link rel="alternate" hreflang="en" href="https://sc.bomnalnote.com/?lang=en">
@@ -32,54 +32,155 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"스타크래프트 빌드 도감","alternateName":"StarCraft Build Guide","url":"https://sc.bomnalnote.com/","inLanguage":["ko","en","zh-CN","zh-TW","ru","de","fr","pl","es","pt","vi"],"description":"스타크래프트 리마스터(브루드워) 초보자를 위한 빌드 순서와 장단점 정리"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Rajdhani:wght@600;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 친절한 선배가 옆에서 알려주는 전략 노트. 쉬운 말, 숫자는 크게.
-   IDEA: 게임 속 '빌드 큐' 패널 — 인구수 숫자를 따라 한 줄씩 체크하는 작전 카드.
-   PICTURE: 세 종족 선택 패널(직접 그린 기하 문양) + 펼치면 인구수 타임라인.
-   COLOUR/TYPE: 우주 밤하늘 바탕, 테란 강철청·저그 보라·프로토스 금색. Black Han Sans / Russo One + Noto Sans.
-   LAYOUT: 상단(언어 선택 우측 상단) 종족 선택 → 필터 → 빌드 카드 → 용어 사전 → 공통 팁. */
-:root{color-scheme:dark;--bg:#12111b;--bg2:#1b1a27;--line:#2e2c40;--ink:#ecebf3;--mut:#a9a6bd;--t:#5fb0ff;--z:#d067e0;--p:#f2c150;--good:#6fdc9a;--bad:#ff7a7a;--hf:"Black Han Sans","Noto Sans KR",sans-serif}
-:root:not([lang=ko]){--hf:"Russo One","Noto Sans","Noto Sans KR",sans-serif}
-:root[lang=vi]{--hf:"Noto Sans","Noto Sans KR",sans-serif}
-:root[lang=vi] :is(h1,h2,h3,.race b){font-weight:700}
-:root[lang^=zh]{--hf:"Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif}
+/* VOICE: 전장 지휘관의 작전 콘솔 — 짧고 단단한 문장, 숫자는 계기판처럼.
+   IDEA: 우주 정거장의 전술 HUD. 별이 깔린 어둠 위에 각진 패널과 발광 테두리.
+   PICTURE: 첫 화면의 종족 선택 패널 3장 + 배경의 육각 격자와 레이더 스캔.
+   COLOUR/TYPE: 우주 흑청 #05080f, 테란 #4da3ff / 저그 #c35bff / 프로토스 #ffc94a 발광. Orbitron(숫자·라벨) + Rajdhani + Noto Sans KR.
+   LAYOUT: HUD 헤더 → 종족 선택 → 읽는 법 → 필터 바 → 빌드 카드 → 용어 사전 → 기본기. */
+:root{color-scheme:dark;--bg:#05080f;--panel:rgba(14,22,38,.82);--panel2:rgba(20,31,52,.9);--line:#1e3050;--line2:#2c4570;--ink:#e6eefc;--mut:#8ea3c4;--t:#4da3ff;--z:#c35bff;--p:#ffc94a;--good:#5ef2a8;--bad:#ff6b7f;--c:#7fb6ff;
+--hf:"Rajdhani","Noto Sans KR",sans-serif;--nf:"Orbitron","Rajdhani","Noto Sans KR",sans-serif;--cut:14px}
+:root[lang^=zh]{--hf:"Rajdhani","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;
+background:
+ radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff6 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 38% 62%,#bfe0ff88 50%,transparent 51%),radial-gradient(1px 1px at 88% 44%,#fff7 50%,transparent 51%),
+ radial-gradient(1px 1px at 22% 84%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 30%,#ffe9b088 50%,transparent 51%),
+ radial-gradient(1px 1px at 93% 78%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 5% 50%,#fff5 50%,transparent 51%),
+ radial-gradient(1200px 600px at 85% -10%,#1a2c5c66,transparent 60%),radial-gradient(900px 500px at -10% 30%,#3a1a5a44,transparent 60%),var(--bg);
+background-size:420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,auto,auto,auto;background-attachment:fixed}
 :root[lang=ko] body{word-break:keep-all}
-h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
-:root[lang^=zh] :is(h1,h2,h3,.race b){font-weight:700}
-.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:.01em}
+:root[lang=ko] :is(h1,h2,h3){font-family:"Noto Sans KR",sans-serif;font-weight:900;letter-spacing:-.01em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 헤더 */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%231e3a66' stroke-width='1'/%3E%3C/svg%3E");
+ -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.radar{position:absolute;right:-120px;top:-140px;width:560px;height:560px;border-radius:50%;pointer-events:none;opacity:.55;
+ background:repeating-radial-gradient(circle,transparent 0 58px,#2a4a7a55 59px 60px),conic-gradient(from 0deg,#4da3ff33,transparent 18%);
+ animation:sweep 8s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.hud{font:600 12px/1 var(--nf);letter-spacing:.28em;color:var(--c);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hud::before{content:"";width:28px;height:2px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hero h1{font-size:clamp(36px,6.2vw,64px);text-shadow:0 0 30px #4da3ff44}
+.hero p.lead{color:var(--mut);max-width:640px;margin:14px 0 0;font-size:17px}
+.lang{flex:none;display:flex;align-items:center;gap:6px;color:var(--mut);background:var(--panel);border:1px solid var(--line2);padding:0 4px 0 12px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.lang svg{width:18px;height:18px;flex:none}
+.lang select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238ea3c4' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:0;color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;min-height:44px;padding:0 32px 0 4px;cursor:pointer}
+.lang option{background:#0e1626}
+.races{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.race{--c:#9fb4d8;position:relative;text-align:left;background:linear-gradient(160deg,var(--panel2),rgba(8,13,24,.9));border:0;padding:18px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,filter .2s;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.race::after{content:"";position:absolute;inset:0;pointer-events:none;clip-path:inherit;box-shadow:inset 0 0 0 1px var(--line2)}
+.race::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c);opacity:.35;transition:opacity .2s}
+.race:hover{transform:translateY(-3px)}
+.race[aria-pressed=true]{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,#0e1626),rgba(8,13,24,.92))}
+.race[aria-pressed=true]::after{box-shadow:inset 0 0 0 1px var(--c),inset 0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.race[aria-pressed=true]::before{opacity:1;box-shadow:0 0 18px var(--c)}
+.race svg{width:70px;height:70px;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c) 60%,transparent))}
+.race b{font-family:var(--hf);font-weight:700;font-size:26px;display:block;line-height:1.15}
+:root[lang=ko] .race b{font-family:"Noto Sans KR",sans-serif;font-weight:900}
+.race small{color:var(--mut);font:600 13px var(--nf);letter-spacing:.06em}
+.race[data-r=T]{--c:var(--t)}.race[data-r=Z]{--c:var(--z)}.race[data-r=P]{--c:var(--p)}.race[data-r=all]{--c:#cfe0ff}
+@media(max-width:760px){.races{grid-template-columns:repeat(2,minmax(0,1fr))}.race{min-height:140px}.race svg{width:54px;height:54px}.radar{width:380px;height:380px;right:-160px}}
+@media(max-width:560px){.top{flex-direction:column-reverse}.lang{align-self:flex-end}}
+
+/* 읽는 법 */
+.how{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(10,16,30,.6),rgba(10,16,30,.2))}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how .wrap>div{background:var(--panel);padding:18px;position:relative}
+.how .wrap>div{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.how h3{font-size:19px;margin:8px 0 6px}.how p{margin:0;color:var(--mut);font-size:15px}
+.how .num{font:900 34px/1 var(--nf);color:var(--p);text-shadow:0 0 16px #ffc94a66}
+@media(max-width:760px){.how .wrap{grid-template-columns:1fr}}
+
+/* 필터 바 */
+.tools{position:sticky;top:0;z-index:5;background:rgba(5,8,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2);padding:12px max(5vw,16px);box-shadow:0 10px 30px #0008}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg>span{color:var(--mut);font:600 12px var(--nf);letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+:root[lang=ko] .seg>span,:root[lang^=zh] .seg>span{font:500 14px "Noto Sans KR",sans-serif;letter-spacing:0}
+.chip{min-height:40px;padding:6px 16px;border:1px solid var(--line2);background:rgba(14,22,38,.7);font-size:15px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .15s}
+.chip:hover{background:var(--panel2)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#2b5aa8,#1b3d78);border-color:#5d9cff;color:#fff;font-weight:700;box-shadow:inset 0 0 14px #4da3ff66}
+.search{flex:1 1 220px;min-height:44px;border:1px solid var(--line2);background:rgba(8,13,24,.8);color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;padding:0 14px 0 40px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%238ea3c4' stroke-width='2'/%3E%3Cpath d='m15 15 6 6' stroke='%238ea3c4' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center}
+@media(max-width:900px){.tools{position:static}}
+
+/* 빌드 카드 */
+.list{display:grid;gap:14px;margin-top:6px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.meta h2{font-size:clamp(28px,3.6vw,40px)}.meta p{margin:0;font:700 15px var(--nf);color:var(--c)}
+.note{margin:-6px 0 18px;color:var(--mut);font-size:14px}
+.card{--c:#9fb4d8;position:relative;background:linear-gradient(135deg,var(--panel2),rgba(8,13,24,.92));clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;clip-path:inherit;box-shadow:inset 0 0 0 1px var(--line2),inset 3px 0 0 var(--c)}
+.card[open]::after{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent),inset 3px 0 0 var(--c),inset 0 0 50px color-mix(in srgb,var(--c) 12%,transparent)}
+.card[data-r=T]{--c:var(--t)}.card[data-r=Z]{--c:var(--z)}.card[data-r=P]{--c:var(--p)}
+.card summary{list-style:none;cursor:pointer;padding:18px 20px 16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.card summary::-webkit-details-marker{display:none}
+.card h3{font-size:24px;line-height:1.2}
+.card .sum{grid-column:1/-1;color:var(--mut);margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;margin-top:4px}
+.tag{font-size:12.5px;padding:3px 10px;background:rgba(40,60,100,.45);color:#cfdcf5;white-space:nowrap;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.tag.rc{background:var(--c);color:#05080f;font-weight:700}
+.stars{color:var(--p)}.stars i{font-style:normal;color:#3a4a66}
+.open{font:600 12px var(--nf);letter-spacing:.12em;color:var(--mut);white-space:nowrap;text-transform:uppercase}
+:root[lang=ko] .open,:root[lang^=zh] .open{font:500 14px "Noto Sans KR",sans-serif;letter-spacing:0}
+.open::after{content:" ▸";color:var(--c)}.card[open] .open{color:var(--c)}.card[open] .open::after{content:" ▾"}
+.body{border-top:1px solid var(--line2);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px}
+@media(max-width:820px){.body{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:q}
+.steps li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:center;padding:9px 10px;margin-bottom:6px;cursor:pointer;background:rgba(8,13,24,.6);border-left:2px solid transparent;transition:background .15s,border-color .15s}
+.steps li:hover{background:rgba(30,48,80,.55);border-left-color:var(--c)}
+.steps .s{font:900 22px/1 var(--nf);color:var(--c);text-align:center;text-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
+.steps li.done{opacity:.5}.steps li.done .tx{text-decoration:line-through}
+.steps .tx::before{content:"";display:inline-block;width:13px;height:13px;border:1.5px solid var(--mut);margin-right:10px;vertical-align:-1px;transform:rotate(45deg) scale(.8)}
+.steps li.done .tx::before{background:var(--good);border-color:var(--good);box-shadow:0 0 8px var(--good)}
+.bh{font:700 13px var(--nf);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+:root[lang=ko] .bh,:root[lang^=zh] .bh{font:700 16px "Noto Sans KR",sans-serif;letter-spacing:0;color:var(--ink)}
+.reset{font-size:13px;background:none;border:1px solid var(--line2);padding:4px 10px;min-height:32px;color:var(--mut);letter-spacing:0;text-transform:none}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:520px){.pc{grid-template-columns:1fr}}
+.pc ul{margin:0;padding:0;list-style:none}.pc li{margin:6px 0;font-size:15px;padding-left:18px;position:relative}
+.pc li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;transform:rotate(45deg)}
+.pro li::before{background:var(--good)}.con li::before{background:var(--bad)}
+.pro h4{color:var(--good)}.con h4{color:var(--bad)}.pc h4{margin:0 0 6px;font:700 13px var(--nf);letter-spacing:.14em;text-transform:uppercase}
+:root[lang=ko] .pc h4,:root[lang^=zh] .pc h4{font:700 16px "Noto Sans KR",sans-serif;letter-spacing:0}
+.box{background:rgba(8,13,24,.65);border-left:2px solid var(--c);padding:12px 14px;margin-top:14px;font-size:15px}
+.box b{color:var(--c)}
+.more{display:inline-block;margin-top:16px;font-weight:700;color:var(--c);text-decoration:none;border-bottom:1px solid currentColor}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line2)}
+
+/* 용어·기본기·푸터 */
+.gloss{border-top:1px solid var(--line);background:rgba(10,16,30,.55)}
+.gloss h2,.tips h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.term{background:var(--panel);padding:13px 15px;border-top:1px solid var(--line2);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.term b{display:block;font-size:16px;color:#cfe0ff}.term span{color:var(--mut);font-size:14.5px}
+.tipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;counter-reset:t}
+.tipg div{counter-increment:t;background:var(--panel);padding:16px;position:relative;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.tipg div::before{content:"0" counter(t);font:900 26px/1 var(--nf);color:var(--p);text-shadow:0 0 14px #ffc94a55;display:block;margin-bottom:8px}
+.tipg h3{font-size:19px;margin-bottom:4px}.tipg p{margin:0;color:var(--mut);font-size:15px}
+footer{padding:26px max(5vw,16px) 44px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer p{margin:10px 0 0}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a{color:var(--ink);text-underline-offset:3px}
 </style>
 </head>
 <body>
 
-<style>
-.hero{background:radial-gradient(1200px 500px at 80% -10%,#2a2150 0%,transparent 60%),radial-gradient(800px 400px at 0% 0%,#14304a 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.hero h1{font-size:clamp(32px,6vw,56px)}
-.hero p.lead{color:var(--mut);max-width:660px;margin:12px 0 0;font-size:17px}
-.lang{flex:none;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 4px 0 12px}
-.lang svg{width:18px;height:18px;flex:none}
-.lang select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9a6bd' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:0;color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;min-height:44px;padding:0 32px 0 4px;cursor:pointer}
-.lang select option{background:var(--bg2);color:var(--ink)}
-.races{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.race{text-align:left;background:linear-gradient(160deg,var(--bg2),#15141f);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
-.race:hover{transform:translateY(-3px)}
-.race svg{width:72px;height:72px}
-.race b{font-family:var(--hf);font-weight:400;font-size:26px;display:block;line-height:1.2}
-.race small{color:var(--mut);font-size:14px}
-.race[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 12px 40px -12px var(--c)}
-.race[data-r=T]{--c:var(--t)}.race[data-r=Z]{--c:var(--z)}.race[data-r=P]{--c:var(--p)}.race[data-r=all]{--c:#ecebf3}
-@media(max-width:760px){.races{grid-template-columns:repeat(2,minmax(0,1fr))}.race{min-height:140px}.race svg{width:56px;height:56px}}
-@media(max-width:560px){.top{flex-direction:column-reverse}.lang{align-self:flex-end}}
-</style>
 <header class="band hero">
+ <div class="radar" aria-hidden="true"></div>
  <div class="wrap">
   <div class="top">
-   <div><h1 data-i="h1">스타크래프트 빌드 도감</h1>
+   <div><p class="hud">StarCraft · Build Orders</p><h1 data-i="h1">스타크래프트 빌드 도감</h1>
    <p class="lead" data-i="lead">처음 시작하는 사람을 위한 빌드 정리. 종족을 고르고, 상대 종족을 고르고, 인구수 숫자대로 따라만 하세요. 빌드마다 장점·단점과 초보 팁을 같이 적어 두었습니다.</p></div>
    <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#a9a6bd" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#a9a6bd" stroke-width="2"/></svg>
     <select id="langSel" aria-label="Language / 언어">
@@ -103,13 +204,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
  </div>
 </header>
 
-<style>
-.how{background:var(--bg2);border-bottom:1px solid var(--line)}
-.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.how h3{font-size:20px;margin-bottom:6px}.how p{margin:0;color:var(--mut);font-size:15px}
-.how .num{font-family:"Black Han Sans",sans-serif;font-size:40px;color:var(--p);line-height:1}
-@media(max-width:760px){.how .wrap{grid-template-columns:1fr}}
-</style>
 <section class="band how">
  <div class="wrap">
   <div><div class="num">12</div><h3 data-i="how1h">숫자는 인구수</h3><p data-i="how1p">“12 해처리”는 인구수(화면 오른쪽 위 숫자)가 12가 되면 해처리를 지으라는 뜻이에요. 그 사이엔 일꾼을 계속 뽑으면 됩니다.</p></div>
@@ -118,15 +212,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
  </div>
 </section>
 
-<style>
-.tools{position:sticky;top:0;z-index:5;background:rgba(18,17,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg>span{color:var(--mut);font-size:14px;margin-right:2px}
-.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:15px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.search{flex:1 1 200px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;padding:0 14px}
-@media(max-width:900px){.tools{position:static}}
-</style>
 <nav class="tools">
  <div class="wrap">
   <div class="seg" id="vs"><span data-i="vs">상대</span>
@@ -137,41 +222,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
  </div>
 </nav>
 
-<style>
-.list{display:grid;gap:14px;margin-top:6px}
-.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.meta h2{font-size:clamp(26px,3.4vw,36px)}.meta p{margin:0;color:var(--mut)}
-.note{margin:-6px 0 16px;color:var(--mut);font-size:14px}
-.card{background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;overflow:hidden}
-.card[data-r=T]{--c:var(--t)}.card[data-r=Z]{--c:var(--z)}.card[data-r=P]{--c:var(--p)}
-.card summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
-.card summary::-webkit-details-marker{display:none}
-.card h3{font-size:24px;line-height:1.2}
-.card .sum{grid-column:1/-1;color:var(--mut);margin:0;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
-.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#25233a;color:#d8d5ea;white-space:nowrap}
-.tag.rc{background:var(--c);color:#111;font-weight:700}
-.stars{color:var(--p)}.stars i{font-style:normal;color:#4a4760}
-.open{font-size:14px;color:var(--mut);white-space:nowrap}.card[open] .open{color:var(--c)}
-.body{border-top:1px solid var(--line);padding:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
-@media(max-width:820px){.body{grid-template-columns:1fr}}
-.steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 6px;border-radius:8px;cursor:pointer;border-bottom:1px dashed var(--line)}
-.steps li:hover{background:#232134}
-.steps .s{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--c);text-align:right;line-height:1}
-.steps li.done{opacity:.45}.steps li.done .tx{text-decoration:line-through}
-.steps .tx::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--mut);border-radius:4px;margin-right:8px;vertical-align:-2px}
-.steps li.done .tx::before{background:var(--good);border-color:var(--good)}
-.bh{font-size:17px;margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.reset{font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;min-height:32px}
-.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media(max-width:520px){.pc{grid-template-columns:1fr}}
-.pc ul{margin:0;padding-left:1.1em}.pc li{margin:4px 0;font-size:15px}
-.pro h4{color:var(--good)}.con h4{color:var(--bad)}.pc h4{margin:0 0 4px;font-size:16px}
-.box{background:#15141f;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
-.box b{color:var(--c)}
-.empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
-</style>
 <main class="band">
  <div class="wrap">
   <div class="meta"><h2 id="ttl"></h2><p id="count"></p></div>
@@ -193,17 +243,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focu
  </div>
 </main>
 
-<style>
-.gloss{background:var(--bg2);border-top:1px solid var(--line)}
-.gloss h2,.tips h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:16px}
-.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.term{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.term b{display:block;font-size:17px}.term span{color:var(--mut);font-size:15px}
-.tipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.tipg div{border-top:4px solid var(--p);padding-top:10px}
-.tipg h3{font-size:20px;margin-bottom:4px}.tipg p{margin:0;color:var(--mut);font-size:15px}
-footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer p{margin:10px 0 0}.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}.flinks a,.more{color:var(--ink);text-underline-offset:3px}.more{display:inline-block;margin-top:14px;font-weight:700;color:var(--c)}
-</style>
 <section class="band gloss"><div class="wrap"><h2 data-i="glossH">초보용 용어 사전</h2><div class="terms" id="terms"><!--SSR:terms--><div class="term"><b>인구수</b><span>현재 유닛이 차지한 칸 수. 빌드의 숫자는 대부분 이것.</span></div><div class="term"><b>서플라이 / 오버로드 / 파일런</b><span>종족별 인구수를 늘려주는 것. 부족하면 유닛을 못 뽑는다.</span></div><div class="term"><b>앞마당</b><span>본진 바로 앞의 두 번째 자원 지역.</span></div><div class="term"><b>멀티 / 더블</b><span>자원 지역에 기지를 하나 더 늘리는 것. 더블 = 빠른 앞마당.</span></div><div class="term"><b>가스</b><span>베스핀 가스. 고급 유닛·업그레이드에 필요한 두 번째 자원.</span></div><div class="term"><b>테크</b><span>상위 건물을 올려 더 좋은 유닛을 쓸 수 있게 되는 것.</span></div><div class="term"><b>러시</b><span>초반에 빠르게 공격해 끝내거나 큰 이득을 보려는 전략.</span></div><div class="term"><b>올인</b><span>모든 걸 공격에 건 전략. 막히면 지는 경우가 많다.</span></div><div class="term"><b>견제</b><span>상대 일꾼이나 약한 곳을 조금씩 쳐서 손해를 주는 것.</span></div><div class="term"><b>정찰</b><span>상대가 뭘 하는지 살펴보는 것. 일꾼이나 유닛을 보낸다.</span></div><div class="term"><b>디텍터</b><span>투명 유닛을 보는 수단. 터렛·스포어·캐논·옵저버·오버로드 등.</span></div><div class="term"><b>업그레이드 (사업)</b><span>연구로 유닛을 강화하는 것. 사거리 업그레이드 = 사업.</span></div><div class="term"><b>타이밍</b><span>상대보다 내가 강한 짧은 순간. 그때 공격한다.</span></div><div class="term"><b>심시티</b><span>건물을 벽처럼 배치해 길을 막거나 좁히는 것.</span></div><div class="term"><b>컨트롤</b><span>전투 중 유닛을 직접 움직이는 손 기술.</span></div><div class="term"><b>드랍</b><span>수송선에 유닛을 태워 상대 기지 뒤쪽에 내리는 공격.</span></div><!--/SSR:terms--></div></div></section>
 <section class="band tips"><div class="wrap"><h2 data-i="tipsH">어떤 빌드를 쓰든 지켜야 할 5가지</h2><div class="tipg" id="tips"><!--SSR:tips--><div><h3>일꾼은 쉬지 않고</h3><p>초반 승패의 대부분은 일꾼 수에서 갈립니다. 본진 건물이 놀고 있지 않은지 계속 확인하세요.</p></div><div><h3>인구 막힘 금지</h3><p>서플라이·오버로드·파일런은 인구가 다 차기 직전(남은 칸 2~4)에 미리 만들어 두세요.</p></div><div><h3>정찰은 필수</h3><p>상대가 뭘 하는지 알아야 빌드를 바꿀 수 있어요. 일꾼 하나로 9~12 인구 즈음 정찰을 보내세요.</p></div><div><h3>자원은 쌓아두지 않기</h3><p>미네랄이 500 넘게 쌓였다면 건물이나 유닛으로 바꿀 때가 지난 것입니다.</p></div><div><h3>한 빌드부터 익히기</h3><p>종족마다 빌드 하나를 골라 10판 정도 똑같이 해 보세요. 순서가 손에 익어야 상대를 볼 여유가 생깁니다.</p></div><!--/SSR:tips--></div></div></section>
 <footer><div class="wrap"><nav class="flinks"><a href="https://bomnalnote.com/">봄날노트 · Bomnal Note</a><a href="about.html">소개 · About</a><a href="privacy.html">개인정보처리방침 · Privacy</a><a href="https://github.com/bjhpig2-hub/sc-builds/issues">문의 · Contact</a></nav><p data-i="footer">스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다.</p></div></footer>
