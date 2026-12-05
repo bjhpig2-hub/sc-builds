@@ -1,0 +1,23 @@
+{
+"_설명": "매일 자동 업데이트가 위에서부터 차례로 하나씩 추가할 빌드 후보. 추가한 항목은 done 을 true 로 바꿉니다. 종족이 번갈아 나오도록 정렬돼 있습니다.",
+"items": [
+{"id":"z-1hatch-muta","race":"Z","vs":["Z"],"ko":"원해처리 뮤탈 (저저전)","hint":"9풀 또는 12풀 → 빠른 레어 → 스파이어, 저저전 뮤탈 싸움","done":false},
+{"id":"p-corsair-dt","race":"P","vs":["Z"],"ko":"커세어 다크 (프저전)","hint":"포지 더블 → 커세어로 오버로드 사냥 → 다크 템플러 견제","done":false},
+{"id":"t-mech-tvz","race":"T","vs":["Z"],"ko":"메카닉 테란 (테저전)","hint":"원배럭 더블 → 팩토리 다수, 골리앗·탱크·벌처 위주 운영","done":false},
+{"id":"z-12pool","race":"Z","vs":["P","Z"],"ko":"12풀 (안정형 저그 시작)","hint":"12 스포닝풀 → 11 가스 → 앞마당, 초반 러시에 안전한 시작","done":false},
+{"id":"p-2gate-dragoon-pvp","race":"P","vs":["P"],"ko":"투게이트 드라군 (프프전)","hint":"원게이트 코어 → 두 번째 게이트 → 드라군 사업, 프프전 초반 기본","done":false},
+{"id":"t-5fact-goliath","race":"T","vs":["P"],"ko":"5팩 타이밍 (테프전)","hint":"팩토리 더블 이후 팩토리 5개로 탱크·골리앗 물량 타이밍 러시","done":false},
+{"id":"z-hydra-lurker-zvp","race":"Z","vs":["P"],"ko":"히드라 럴커 (저프전)","hint":"3해처리 → 히드라 → 럴커 섞어 질럿·드라군 상대","done":false},
+{"id":"p-nexus-first","race":"P","vs":["T"],"ko":"선넥 더블 (프테전)","hint":"파일런 → 게이트 전에 앞마당 넥서스, 빠른 경제","done":false},
+{"id":"t-2port-wraith","race":"T","vs":["T"],"ko":"투스타 레이스 (테테전)","hint":"원팩 이후 스타포트 2개, 레이스 클로킹으로 견제","done":false},
+{"id":"z-overpool","race":"Z","vs":["T","P"],"ko":"오버풀 (9오버 9풀)","hint":"9 오버로드 직후 스포닝풀, 12앞과 9풀의 중간 안정형","done":false},
+{"id":"p-corsair-reaver","race":"P","vs":["Z"],"ko":"커세어 리버 (프저전)","hint":"포지 더블 → 커세어로 제공권 → 셔틀 리버 견제","done":false},
+{"id":"t-1rax-1fact-fe","race":"T","vs":["Z"],"ko":"원배럭 원팩 더블 (테저전)","hint":"배럭 → 팩토리 → 앞마당, 벌처로 정찰·견제 후 바이오닉/메카닉 선택","done":false},
+{"id":"z-5hatch-hydra","race":"Z","vs":["P"],"ko":"5해처리 히드라 (저프전)","hint":"멀티를 넓게 먹고 히드라 대규모 운영","done":false},
+{"id":"p-high-templar-zvp","race":"P","vs":["Z"],"ko":"하이템플러 스톰 (프저전)","hint":"포지 더블 → 시타델 → 템플러 아카이브 → 사이오닉 스톰으로 히드라·뮤탈 대응","done":false},
+{"id":"t-bio-tank-tvz","race":"T","vs":["Z"],"ko":"바이오닉 + 탱크 (테저전 중반)","hint":"마린·메딕·탱크 조합과 사이언스 베슬, 디파일러 대응","done":false},
+{"id":"z-defiler-late","race":"Z","vs":["T"],"ko":"디파일러 후반 운영 (저테전)","hint":"하이브 → 디파일러(다크스웜·플레이그)로 바이오닉 상대","done":false},
+{"id":"p-carrier-pvt","race":"P","vs":["T"],"ko":"캐리어 (프테전 후반)","hint":"멀티 확보 후 스타게이트 다수 → 캐리어, 골리앗 대응","done":false},
+{"id":"t-valkyrie-tvz","race":"T","vs":["Z"],"ko":"발키리 바이오닉 (테저전)","hint":"뮤탈 대비 발키리 섞은 바이오닉","done":false}
+]
+}
