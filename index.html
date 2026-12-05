@@ -203,7 +203,7 @@ footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-to
 </style>
 <section class="band gloss"><div class="wrap"><h2 data-i="glossH">초보용 용어 사전</h2><div class="terms" id="terms"><!--SSR:terms--><div class="term"><b>인구수</b><span>현재 유닛이 차지한 칸 수. 빌드의 숫자는 대부분 이것.</span></div><div class="term"><b>서플라이 / 오버로드 / 파일런</b><span>종족별 인구수를 늘려주는 것. 부족하면 유닛을 못 뽑는다.</span></div><div class="term"><b>앞마당</b><span>본진 바로 앞의 두 번째 자원 지역.</span></div><div class="term"><b>멀티 / 더블</b><span>자원 지역에 기지를 하나 더 늘리는 것. 더블 = 빠른 앞마당.</span></div><div class="term"><b>가스</b><span>베스핀 가스. 고급 유닛·업그레이드에 필요한 두 번째 자원.</span></div><div class="term"><b>테크</b><span>상위 건물을 올려 더 좋은 유닛을 쓸 수 있게 되는 것.</span></div><div class="term"><b>러시</b><span>초반에 빠르게 공격해 끝내거나 큰 이득을 보려는 전략.</span></div><div class="term"><b>올인</b><span>모든 걸 공격에 건 전략. 막히면 지는 경우가 많다.</span></div><div class="term"><b>견제</b><span>상대 일꾼이나 약한 곳을 조금씩 쳐서 손해를 주는 것.</span></div><div class="term"><b>정찰</b><span>상대가 뭘 하는지 살펴보는 것. 일꾼이나 유닛을 보낸다.</span></div><div class="term"><b>디텍터</b><span>투명 유닛을 보는 수단. 터렛·스포어·캐논·옵저버·오버로드 등.</span></div><div class="term"><b>업그레이드 (사업)</b><span>연구로 유닛을 강화하는 것. 사거리 업그레이드 = 사업.</span></div><div class="term"><b>타이밍</b><span>상대보다 내가 강한 짧은 순간. 그때 공격한다.</span></div><div class="term"><b>심시티</b><span>건물을 벽처럼 배치해 길을 막거나 좁히는 것.</span></div><div class="term"><b>컨트롤</b><span>전투 중 유닛을 직접 움직이는 손 기술.</span></div><div class="term"><b>드랍</b><span>수송선에 유닛을 태워 상대 기지 뒤쪽에 내리는 공격.</span></div><!--/SSR:terms--></div></div></section>
 <section class="band tips"><div class="wrap"><h2 data-i="tipsH">어떤 빌드를 쓰든 지켜야 할 5가지</h2><div class="tipg" id="tips"><!--SSR:tips--><div><h3>일꾼은 쉬지 않고</h3><p>초반 승패의 대부분은 일꾼 수에서 갈립니다. 본진 건물이 놀고 있지 않은지 계속 확인하세요.</p></div><div><h3>인구 막힘 금지</h3><p>서플라이·오버로드·파일런은 인구가 다 차기 직전(남은 칸 2~4)에 미리 만들어 두세요.</p></div><div><h3>정찰은 필수</h3><p>상대가 뭘 하는지 알아야 빌드를 바꿀 수 있어요. 일꾼 하나로 9~12 인구 즈음 정찰을 보내세요.</p></div><div><h3>자원은 쌓아두지 않기</h3><p>미네랄이 500 넘게 쌓였다면 건물이나 유닛으로 바꿀 때가 지난 것입니다.</p></div><div><h3>한 빌드부터 익히기</h3><p>종족마다 빌드 하나를 골라 10판 정도 똑같이 해 보세요. 순서가 손에 익어야 상대를 볼 여유가 생깁니다.</p></div><!--/SSR:tips--></div></div></section>
-<footer><div class="wrap"><nav class="flinks"><a href="about.html">소개 · About</a><a href="privacy.html">개인정보처리방침 · Privacy</a><a href="https://github.com/bjhpig2-hub/sc-builds/issues">문의 · Contact</a></nav><p data-i="footer">스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다.</p></div></footer>
+<footer><div class="wrap"><nav class="flinks"><a href="https://bomnalnote.com/">봄날노트 · Bomnal Note</a><a href="about.html">소개 · About</a><a href="privacy.html">개인정보처리방침 · Privacy</a><a href="https://github.com/bjhpig2-hub/sc-builds/issues">문의 · Contact</a></nav><p data-i="footer">스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다.</p></div></footer>
 
 <script>
 {
@@ -289,6 +289,7 @@ async function setLang(c){
  if(!cache[c]){try{const r=await fetch('lang/'+c+'.json');if(!r.ok)throw 0;cache[c]=await r.json()}catch(e){sel.value=cur;return}}
  cur=c;L=cache[c];apply();
  try{localStorage.setItem('scLang',c)}catch(e){}
+ if(/(^|\.)bomnalnote\.com$/.test(location.hostname))document.cookie='bnLang='+encodeURIComponent(c)+';domain=.bomnalnote.com;path=/;max-age=31536000;SameSite=Lax;Secure';
 }
 sel.addEventListener('change',()=>setLang(sel.value));
 const grp=(id,key,attr,num)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=num?+b.dataset[attr]:b.dataset[attr];document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
@@ -300,9 +301,11 @@ list.addEventListener('keydown',e=>{const li=e.target.closest('.steps li');if(li
 list.addEventListener('toggle',e=>{const o=e.target.querySelector&&e.target.querySelector('.open');if(o)o.textContent=e.target.open?u('close'):u('open')},true);
 apply();
 let start=null;try{start=new URLSearchParams(location.search).get('lang')}catch(e){}
-if(!start){try{start=localStorage.getItem('scLang')}catch(e){}}
+if(!LANGS.includes(start)){const m=document.cookie.match(/(?:^|;\s*)bnLang=([^;]+)/);start=m?decodeURIComponent(m[1]):null}
+if(!LANGS.includes(start)){try{start=localStorage.getItem('scLang')}catch(e){}}
 if(!start){const n=(navigator.language||'ko').toLowerCase();start=n.startsWith('zh')?(/tw|hk|hant/.test(n)?'zh-TW':'zh-CN'):(LANGS.find(l=>n.startsWith(l))||'ko')}
-if(start!=='ko')setLang(start);
+if(!LANGS.includes(start))start='ko';
+if(start!=='ko')setLang(start);else{try{localStorage.setItem('scLang','ko')}catch(e){}if(/(^|\.)bomnalnote\.com$/.test(location.hostname))document.cookie='bnLang=ko;domain=.bomnalnote.com;path=/;max-age=31536000;SameSite=Lax;Secure'}
 }
 </script>
 </body>
