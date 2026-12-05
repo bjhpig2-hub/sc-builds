@@ -3,7 +3,7 @@
 // 만드는 것: index.html의 정적 목록(검색엔진용), builds/*.html, sitemap.xml
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://bjhpig2-hub.github.io/sc-builds/';
+const SITE = 'https://sc.bomnalnote.com/';
 const idxPath = path.join(ROOT, 'index.html');
 let html = fs.readFileSync(idxPath, 'utf8');
 
