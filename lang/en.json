@@ -1,22 +1,489 @@
 {
-"ui":{"title":"StarCraft Build Guide","h1":"StarCraft Build Guide","lead":"Build orders made simple for beginners. Pick your race, pick your opponent, and just follow the supply numbers. Every build comes with pros, cons and beginner tips.","all":"All","T":"Terran","Z":"Zerg","P":"Protoss","cnt":"{n} builds","how1h":"Numbers are supply","how1p":"“12 Hatchery” means: when your supply (the number at the top right of the screen) reaches 12, build a Hatchery. Keep making workers in between.","how2h":"Arrow means “next”","how2p":"An arrow instead of a number means do it as soon as the previous building finishes or you have the resources.","how3h":"Tap to check off","how3p":"Open a build and tap each line to check it. Play a few games against the AI and let the order sink in.","vs":"Opponent","any":"Any","vsX":"vs {r}","diff":"Difficulty","dAll":"All","d1":"Easy","d2":"Medium","d3":"Hard","search":"Search builds or units (e.g. Mutalisk, Dark)","allB":"All builds","raceB":"{r} builds","count":"{n}","note":"Based on StarCraft: Remastered (Brood War). Supply timings are the most common values and may shift by 1–2 depending on the map and situation.","open":"Open","close":"Close","order":"Build order","reset":"Clear checks","pros":"Pros","cons":"Cons","when":"When to use it","tip":"Beginner tip","empty":"No builds match. Try changing the filters.","glossH":"Beginner glossary","tipsH":"5 rules for any build","footer":"StarCraft is a game by Blizzard Entertainment. This page is an unofficial strategy note.","races":"Choose your race"},
-"styles":{"op":"Macro","atk":"Aggressive","har":"Harass","allin":"All-in"},
-"builds":[
-{"n":"1 Rax Fast Expand","sum":"Build just one Barracks and quickly put a Command Center at your natural to get ahead in economy.","steps":["Supply Depot","Barracks","Command Center (natural)","Start Marines, Bunker at the natural","Supply Depot","Refinery → Academy or Factory"],"pros":["More workers and minerals early, so the midgame is easier","Clearly ahead if the opponent plays standard","Can go Mech or Bio afterwards"],"cons":["Weak against fast Zergling rushes like 4 Pool or 9 Pool","A late Bunker can lose the natural","Few early units, risky if scouting fails"],"tip":"Against Zerg, if your scout sees an early Spawning Pool (9 Pool or faster), delay the Command Center and get Marines + Bunker first.","when":"When you don't expect an early rush and want to win through macro."},
-{"n":"2 Rax Academy (Marine–Medic)","sum":"Gather Marines and Medics and push all at once the moment Stim Pack finishes. An easy attacking build.","steps":["Supply Depot","Barracks","Refinery","Second Barracks","Academy","Research Stim Pack + make Medics","Attack with about 12 Marines + 4 Medics"],"pros":["Simple units, easy for beginners","Stimmed Marines beat early Zerglings and Hydras","Clear attack timing makes practice easy"],"cons":["Late expansion, weak if the push is held","Stalls once Lurkers or Defilers (Dark Swarm) appear","Stim without Medics drains HP fast"],"tip":"Use Stim right before the fight, not earlier, or you just lose HP. Start a Command Center when you move out.","when":"When you want a quick decision against Zerg."},
-{"n":"Factory Expand","sum":"Get Siege Tanks from the Factory first, then take the natural. The standard start against Protoss.","steps":["Supply Depot","Barracks","Refinery","Factory","Supply Depot","Siege Tank + research Siege Mode","Command Center (natural)","Second Factory, research Spider Mines"],"pros":["Sieged Tanks kill Dragoons and Zealots from range","Natural is safe to hold","Great for learning Terran Mech basics"],"cons":["Hard if early Dragoon pressure comes before Tanks","Shuttle–Reaver harass can kill many SCVs","Unsieged Tanks are weak"],"tip":"Always siege Tanks on high ground or behind your choke. Spider Mines on paths also work as an alarm.","when":"The safest way to start against Protoss."},
-{"n":"1 Fact 1 Port","sum":"One Factory and one Starport: hold with Tanks and harass with Wraiths or Dropships. A TvT build.","steps":["Supply Depot","Barracks","Refinery","Factory","1 Siege Tank + Siege Mode","Starport","Wraith or Dropship","Command Center (natural)"],"pros":["Can answer both ground and air","Dropships can hit enemy SCVs","Strong for information in TvT"],"cons":["Needs a lot of multitasking, hard for beginners","Not enough units vs fast Barracks pressure","Losing the Wraiths is costly"],"tip":"In TvT the patient player often wins. Push your Tank line forward slowly and use Missile Turrets against drops.","when":"Terran vs Terran, focusing on fundamentals."},
-{"n":"BBS Bunker Rush","sum":"Two very fast Barracks, then Marines and SCVs build a Bunker in the enemy base to end the game early.","steps":["Barracks","Second Barracks","Supply Depot","Keep making Marines","Take 3–4 SCVs and the Marines to the enemy base","Build a Bunker near their workers and load Marines"],"pros":["Very easy to follow","Ends in minutes if the opponent isn't ready","Tests the opponent's defense"],"cons":["Almost a loss if held, too few workers","Easy to stop if scouted","Doesn't help you improve much"],"tip":"If the building SCV is attacked, have another SCV continue right away. If it fails, switch to macro and build Command Centers.","when":"Occasionally, to catch the opponent off guard. Not recommended for practice."},
-{"n":"12 Hatch (12 Hatch, 11 Pool, 10 Gas)","sum":"The natural Hatchery comes before the Spawning Pool to grow Drones fast. The standard Zerg opening.","steps":["Overlord","Hatchery (natural)","Spawning Pool","Extractor","2–3 pairs of Zerglings, Overlord","Continue to Lair or a third Hatchery"],"pros":["Most Zerg builds start here","Fast economy, big midgame army","Leads into Mutalisks, Hydras or Lurkers"],"cons":["Risky vs fast rushes like BBS or 2 Gate Zealots","Late Pool, no early units","Slow to react without scouting"],"tip":"The numbers drop 12→11→10 because each building uses up a Drone. Just follow the numbers as written.","when":"The default start vs Terran and Protoss."},
-{"n":"9 Pool Speedlings","sum":"Spawning Pool at 9, then use the first 100 gas for Zergling speed (Metabolic Boost). A ZvZ build.","steps":["Spawning Pool","Extractor","Overlord","3 pairs of Zerglings","At 100 gas research Metabolic Boost","Pressure Drones with speedlings, then expand"],"pros":["Strong in early ZvZ Zergling fights","Fast speedlings harass well","Punishes opponent mistakes immediately"],"cons":["Fewer Drones, weaker economy","Wasted if they hold with Sunken Colonies","Needs Zergling control"],"tip":"In ZvZ, losing the first Zergling fight often ends the game. Avoid big fights before speed, then hunt Drones.","when":"Zerg vs Zerg."},
-{"n":"4 Pool","sum":"Spawning Pool right at the start, then rush in with 6 Zerglings. The fastest attack in the game.","steps":["Spawning Pool as soon as you have 200 minerals","3 pairs of Zerglings from 3 larvae","Send Zerglings straight to the enemy base","Bring a few Drones too for extra power","Then make Drones and an Overlord"],"pros":["Fastest attack, ends the game if unprepared","Very short and easy to remember","Breaks lazy scouting habits"],"cons":["Basically lost if held, economy too far behind","Easily stopped by a Terran Bunker or Zealot + Probe defense","All-in, little practice value"],"tip":"Target the units defending the workers first. Zerglings are strongest when surrounding from several sides.","when":"For a surprise win. Use it too often and it gets read."},
-{"n":"3 Hatch Mutalisk","sum":"Three Hatcheries for economy, then a single big Mutalisk flock to harass the Terran base. The signature ZvT build.","steps":["Overlord","Hatchery (natural)","Spawning Pool","Extractor","Lair","Third Hatchery","Spire","Make 9–11 Mutalisks at once and harass"],"pros":["Mutalisk mobility keeps the Terran busy","Forces Turrets and units to stay home","Big gains and time if it works"],"cons":["Flocking Mutalisk control is hard","Melts against many Marines and Medics","Losing all Mutas leaves little ground army"],"tip":"Never send Mutalisks one at a time; gather them and leave together. Avoid Turrets and hunt SCVs and Medics.","when":"To take the initiative against Terran."},
-{"n":"3 Hatch Hydralisk","sum":"Three Hatcheries pumping Hydralisks, then a big attack right as the upgrades finish.","steps":["Overlord","Hatchery (natural)","Spawning Pool","Extractor","Third Hatchery","Hydralisk Den","Hydra speed and range upgrades","Mass Hydralisks and attack"],"pros":["Hydras hit ground and air","Good against Corsairs and Zealots","Easy to win with numbers"],"cons":["Devastated by Reavers and Psionic Storm","Fighting before upgrades is costly","Vulnerable to Dark Templar without detection"],"tip":"Clumped Hydras die to one Storm. Spread out, and keep an Overlord with your army against Dark Templar.","when":"For a straight-up fight against Protoss."},
-{"n":"2 Gate Zealot","sum":"Two Gateways making Zealots nonstop to pressure from the start. The easiest Protoss build.","steps":["Pylon","Gateway","Second Gateway","Zealot","Pylon","Keep making Zealots, attack at 4–5","While attacking: Assimilator → Cybernetics Core"],"pros":["Zealots are tough and easy to control","Crushes early Zerglings","Attacking also scouts their build"],"cons":["Late gas and tech, weaker midgame","Hard to break once Sunkens or Bunkers are up","Late expansion"],"tip":"Zealots gain the most by hitting Drones and workers. Don't run blindly into defensive buildings.","when":"For a bold start vs Zerg or Protoss."},
-{"n":"Forge Fast Expand","sum":"Forge and Photon Cannons hold the natural while you take a fast Nexus. The standard PvZ start.","steps":["Pylon (natural choke)","Forge","Nexus (natural)","1–2 Photon Cannons","Gateway","Assimilator → Cybernetics Core → Corsair or Zealots"],"pros":["Cannons safely hold fast Zerglings","Fast natural, no economy deficit","Early weapon upgrades"],"cons":["Bad building placement (wall) lets Zerglings walk in","Few early units, can't kill scouting Zerglings","Cannons can be late vs very early rushes like 4 Pool"],"tip":"Place the Pylon, Forge and Gateway as a wall at the natural choke and put Cannons behind it.","when":"For a stable start against Zerg."},
-{"n":"1 Gate Dragoon → 21 Nexus","sum":"A few Dragoons poke the Terran early, then a natural Nexus at 21 supply. The standard PvT start.","steps":["Pylon","Gateway","Assimilator","Cybernetics Core","Pylon","Dragoon + Dragoon range upgrade","Nexus (natural)","More Gateways, Robotics or Citadel"],"pros":["Range-upgraded Dragoons handle Vultures and Marines","Stable natural","Most PvT builds start here"],"cons":["Hard to break sieged Tanks with Dragoons alone","Spider Mines can wipe several Dragoons","Thin army at Nexus timing"],"tip":"Don't walk Dragoons over mines. An early Observer reveals mines and the Terran's build.","when":"The default start vs Terran."},
-{"n":"1 Gate Dark Templar","sum":"Get invisible Dark Templar early and wipe out workers and units before the opponent has detection.","steps":["Pylon","Gateway","Assimilator","Cybernetics Core","Citadel of Adun","Templar Archives","2 Dark Templar → enemy main and natural"],"pros":["Almost a win if the opponent isn't ready","Even if held, forces spending on detection","Flows naturally into High Templar"],"cons":["Easily stopped by Turrets, Cannons or Observers if scouted","Heavy tech spending, small army","A failure gives the opponent lots of time"],"tip":"Keep enemy scouts out of your main while teching. If they see the Templar Archives, they will prepare.","when":"When the opponent scouts poorly."}
+"ui": {
+"title": "StarCraft Build Guide",
+"h1": "StarCraft Build Guide",
+"lead": "Build orders made simple for beginners. Pick your race, pick your opponent, and just follow the supply numbers. Every build comes with pros, cons and beginner tips.",
+"all": "All",
+"T": "Terran",
+"Z": "Zerg",
+"P": "Protoss",
+"cnt": "{n} builds",
+"how1h": "Numbers are supply",
+"how1p": "“12 Hatchery” means: when your supply (the number at the top right of the screen) reaches 12, build a Hatchery. Keep making workers in between.",
+"how2h": "Arrow means “next”",
+"how2p": "An arrow instead of a number means do it as soon as the previous building finishes or you have the resources.",
+"how3h": "Tap to check off",
+"how3p": "Open a build and tap each line to check it. Play a few games against the AI and let the order sink in.",
+"vs": "Opponent",
+"any": "Any",
+"vsX": "vs {r}",
+"diff": "Difficulty",
+"dAll": "All",
+"d1": "Easy",
+"d2": "Medium",
+"d3": "Hard",
+"search": "Search builds or units (e.g. Mutalisk, Dark)",
+"allB": "All builds",
+"raceB": "{r} builds",
+"count": "{n}",
+"note": "Based on StarCraft: Remastered (Brood War). Supply timings are the most common values and may shift by 1–2 depending on the map and situation.",
+"open": "Open",
+"close": "Close",
+"order": "Build order",
+"reset": "Clear checks",
+"pros": "Pros",
+"cons": "Cons",
+"when": "When to use it",
+"tip": "Beginner tip",
+"empty": "No builds match. Try changing the filters.",
+"glossH": "Beginner glossary",
+"tipsH": "5 rules for any build",
+"footer": "StarCraft is a game by Blizzard Entertainment. This page is an unofficial strategy note.",
+"races": "Choose your race",
+"more": "Full guide (Korean)"
+},
+"styles": {
+"op": "Macro",
+"atk": "Aggressive",
+"har": "Harass",
+"allin": "All-in"
+},
+"builds": [
+{
+"n": "1 Rax Fast Expand",
+"sum": "Build just one Barracks and quickly put a Command Center at your natural to get ahead in economy.",
+"steps": [
+"Supply Depot",
+"Barracks",
+"Command Center (natural)",
+"Start Marines, Bunker at the natural",
+"Supply Depot",
+"Refinery → Academy or Factory"
 ],
-"gloss":[["Supply","How many slots your units take. Most build numbers mean this."],["Supply Depot / Overlord / Pylon","What raises your supply cap. Without them you can't make units."],["Natural","The second base right outside your main."],["Expansion / FE","A new base at another resource area. FE = fast expand."],["Gas","Vespene gas. The second resource, for advanced units and upgrades."],["Tech","Building higher-tier buildings to unlock better units."],["Rush","Attacking early to end the game or gain a big lead."],["All-in","Betting everything on an attack. Usually lost if held."],["Harass","Hitting workers or weak spots to deal damage bit by bit."],["Scouting","Checking what the opponent is doing, with a worker or unit."],["Detector","Lets you see invisible units: Turret, Spore, Cannon, Observer, Overlord, etc."],["Upgrade","Research that makes units stronger, e.g. range upgrade."],["Timing","A short window when you are stronger than the opponent. Attack then."],["Wall-off","Placing buildings as a wall to block or narrow a path."],["Micro","Controlling units by hand during a fight."],["Drop","Flying units in a transport and dropping them behind the enemy base."]],
-"tips":[["Never stop making workers","Early games are mostly decided by worker count. Keep checking that your base buildings aren't idle."],["Don't get supply blocked","Make Supply Depots, Overlords and Pylons just before you're full (2–4 slots left)."],["Always scout","You can only adapt if you know what they're doing. Send a worker around 9–12 supply."],["Don't bank resources","If you have over 500 minerals, you should already have spent them on buildings or units."],["Learn one build first","Pick one build per race and play it the same way about 10 times. Once it's automatic, you can watch your opponent."]]
+"pros": [
+"More workers and minerals early, so the midgame is easier",
+"Clearly ahead if the opponent plays standard",
+"Can go Mech or Bio afterwards"
+],
+"cons": [
+"Weak against fast Zergling rushes like 4 Pool or 9 Pool",
+"A late Bunker can lose the natural",
+"Few early units, risky if scouting fails"
+],
+"tip": "Against Zerg, if your scout sees an early Spawning Pool (9 Pool or faster), delay the Command Center and get Marines + Bunker first.",
+"when": "When you don't expect an early rush and want to win through macro."
+},
+{
+"n": "2 Rax Academy (Marine–Medic)",
+"sum": "Gather Marines and Medics and push all at once the moment Stim Pack finishes. An easy attacking build.",
+"steps": [
+"Supply Depot",
+"Barracks",
+"Refinery",
+"Second Barracks",
+"Academy",
+"Research Stim Pack + make Medics",
+"Attack with about 12 Marines + 4 Medics"
+],
+"pros": [
+"Simple units, easy for beginners",
+"Stimmed Marines beat early Zerglings and Hydras",
+"Clear attack timing makes practice easy"
+],
+"cons": [
+"Late expansion, weak if the push is held",
+"Stalls once Lurkers or Defilers (Dark Swarm) appear",
+"Stim without Medics drains HP fast"
+],
+"tip": "Use Stim right before the fight, not earlier, or you just lose HP. Start a Command Center when you move out.",
+"when": "When you want a quick decision against Zerg."
+},
+{
+"n": "Factory Expand",
+"sum": "Get Siege Tanks from the Factory first, then take the natural. The standard start against Protoss.",
+"steps": [
+"Supply Depot",
+"Barracks",
+"Refinery",
+"Factory",
+"Supply Depot",
+"Siege Tank + research Siege Mode",
+"Command Center (natural)",
+"Second Factory, research Spider Mines"
+],
+"pros": [
+"Sieged Tanks kill Dragoons and Zealots from range",
+"Natural is safe to hold",
+"Great for learning Terran Mech basics"
+],
+"cons": [
+"Hard if early Dragoon pressure comes before Tanks",
+"Shuttle–Reaver harass can kill many SCVs",
+"Unsieged Tanks are weak"
+],
+"tip": "Always siege Tanks on high ground or behind your choke. Spider Mines on paths also work as an alarm.",
+"when": "The safest way to start against Protoss."
+},
+{
+"n": "1 Fact 1 Port",
+"sum": "One Factory and one Starport: hold with Tanks and harass with Wraiths or Dropships. A TvT build.",
+"steps": [
+"Supply Depot",
+"Barracks",
+"Refinery",
+"Factory",
+"1 Siege Tank + Siege Mode",
+"Starport",
+"Wraith or Dropship",
+"Command Center (natural)"
+],
+"pros": [
+"Can answer both ground and air",
+"Dropships can hit enemy SCVs",
+"Strong for information in TvT"
+],
+"cons": [
+"Needs a lot of multitasking, hard for beginners",
+"Not enough units vs fast Barracks pressure",
+"Losing the Wraiths is costly"
+],
+"tip": "In TvT the patient player often wins. Push your Tank line forward slowly and use Missile Turrets against drops.",
+"when": "Terran vs Terran, focusing on fundamentals."
+},
+{
+"n": "BBS Bunker Rush",
+"sum": "Two very fast Barracks, then Marines and SCVs build a Bunker in the enemy base to end the game early.",
+"steps": [
+"Barracks",
+"Second Barracks",
+"Supply Depot",
+"Keep making Marines",
+"Take 3–4 SCVs and the Marines to the enemy base",
+"Build a Bunker near their workers and load Marines"
+],
+"pros": [
+"Very easy to follow",
+"Ends in minutes if the opponent isn't ready",
+"Tests the opponent's defense"
+],
+"cons": [
+"Almost a loss if held, too few workers",
+"Easy to stop if scouted",
+"Doesn't help you improve much"
+],
+"tip": "If the building SCV is attacked, have another SCV continue right away. If it fails, switch to macro and build Command Centers.",
+"when": "Occasionally, to catch the opponent off guard. Not recommended for practice."
+},
+{
+"n": "12 Hatch (12 Hatch, 11 Pool, 10 Gas)",
+"sum": "The natural Hatchery comes before the Spawning Pool to grow Drones fast. The standard Zerg opening.",
+"steps": [
+"Overlord",
+"Hatchery (natural)",
+"Spawning Pool",
+"Extractor",
+"2–3 pairs of Zerglings, Overlord",
+"Continue to Lair or a third Hatchery"
+],
+"pros": [
+"Most Zerg builds start here",
+"Fast economy, big midgame army",
+"Leads into Mutalisks, Hydras or Lurkers"
+],
+"cons": [
+"Risky vs fast rushes like BBS or 2 Gate Zealots",
+"Late Pool, no early units",
+"Slow to react without scouting"
+],
+"tip": "The numbers drop 12→11→10 because each building uses up a Drone. Just follow the numbers as written.",
+"when": "The default start vs Terran and Protoss."
+},
+{
+"n": "9 Pool Speedlings",
+"sum": "Spawning Pool at 9, then use the first 100 gas for Zergling speed (Metabolic Boost). A ZvZ build.",
+"steps": [
+"Spawning Pool",
+"Extractor",
+"Overlord",
+"3 pairs of Zerglings",
+"At 100 gas research Metabolic Boost",
+"Pressure Drones with speedlings, then expand"
+],
+"pros": [
+"Strong in early ZvZ Zergling fights",
+"Fast speedlings harass well",
+"Punishes opponent mistakes immediately"
+],
+"cons": [
+"Fewer Drones, weaker economy",
+"Wasted if they hold with Sunken Colonies",
+"Needs Zergling control"
+],
+"tip": "In ZvZ, losing the first Zergling fight often ends the game. Avoid big fights before speed, then hunt Drones.",
+"when": "Zerg vs Zerg."
+},
+{
+"n": "4 Pool",
+"sum": "Spawning Pool right at the start, then rush in with 6 Zerglings. The fastest attack in the game.",
+"steps": [
+"Spawning Pool as soon as you have 200 minerals",
+"3 pairs of Zerglings from 3 larvae",
+"Send Zerglings straight to the enemy base",
+"Bring a few Drones too for extra power",
+"Then make Drones and an Overlord"
+],
+"pros": [
+"Fastest attack, ends the game if unprepared",
+"Very short and easy to remember",
+"Breaks lazy scouting habits"
+],
+"cons": [
+"Basically lost if held, economy too far behind",
+"Easily stopped by a Terran Bunker or Zealot + Probe defense",
+"All-in, little practice value"
+],
+"tip": "Target the units defending the workers first. Zerglings are strongest when surrounding from several sides.",
+"when": "For a surprise win. Use it too often and it gets read."
+},
+{
+"n": "3 Hatch Mutalisk",
+"sum": "Three Hatcheries for economy, then a single big Mutalisk flock to harass the Terran base. The signature ZvT build.",
+"steps": [
+"Overlord",
+"Hatchery (natural)",
+"Spawning Pool",
+"Extractor",
+"Lair",
+"Third Hatchery",
+"Spire",
+"Make 9–11 Mutalisks at once and harass"
+],
+"pros": [
+"Mutalisk mobility keeps the Terran busy",
+"Forces Turrets and units to stay home",
+"Big gains and time if it works"
+],
+"cons": [
+"Flocking Mutalisk control is hard",
+"Melts against many Marines and Medics",
+"Losing all Mutas leaves little ground army"
+],
+"tip": "Never send Mutalisks one at a time; gather them and leave together. Avoid Turrets and hunt SCVs and Medics.",
+"when": "To take the initiative against Terran."
+},
+{
+"n": "3 Hatch Hydralisk",
+"sum": "Three Hatcheries pumping Hydralisks, then a big attack right as the upgrades finish.",
+"steps": [
+"Overlord",
+"Hatchery (natural)",
+"Spawning Pool",
+"Extractor",
+"Third Hatchery",
+"Hydralisk Den",
+"Hydra speed and range upgrades",
+"Mass Hydralisks and attack"
+],
+"pros": [
+"Hydras hit ground and air",
+"Good against Corsairs and Zealots",
+"Easy to win with numbers"
+],
+"cons": [
+"Devastated by Reavers and Psionic Storm",
+"Fighting before upgrades is costly",
+"Vulnerable to Dark Templar without detection"
+],
+"tip": "Clumped Hydras die to one Storm. Spread out, and keep an Overlord with your army against Dark Templar.",
+"when": "For a straight-up fight against Protoss."
+},
+{
+"n": "2 Gate Zealot",
+"sum": "Two Gateways making Zealots nonstop to pressure from the start. The easiest Protoss build.",
+"steps": [
+"Pylon",
+"Gateway",
+"Second Gateway",
+"Zealot",
+"Pylon",
+"Keep making Zealots, attack at 4–5",
+"While attacking: Assimilator → Cybernetics Core"
+],
+"pros": [
+"Zealots are tough and easy to control",
+"Crushes early Zerglings",
+"Attacking also scouts their build"
+],
+"cons": [
+"Late gas and tech, weaker midgame",
+"Hard to break once Sunkens or Bunkers are up",
+"Late expansion"
+],
+"tip": "Zealots gain the most by hitting Drones and workers. Don't run blindly into defensive buildings.",
+"when": "For a bold start vs Zerg or Protoss."
+},
+{
+"n": "Forge Fast Expand",
+"sum": "Forge and Photon Cannons hold the natural while you take a fast Nexus. The standard PvZ start.",
+"steps": [
+"Pylon (natural choke)",
+"Forge",
+"Nexus (natural)",
+"1–2 Photon Cannons",
+"Gateway",
+"Assimilator → Cybernetics Core → Corsair or Zealots"
+],
+"pros": [
+"Cannons safely hold fast Zerglings",
+"Fast natural, no economy deficit",
+"Early weapon upgrades"
+],
+"cons": [
+"Bad building placement (wall) lets Zerglings walk in",
+"Few early units, can't kill scouting Zerglings",
+"Cannons can be late vs very early rushes like 4 Pool"
+],
+"tip": "Place the Pylon, Forge and Gateway as a wall at the natural choke and put Cannons behind it.",
+"when": "For a stable start against Zerg."
+},
+{
+"n": "1 Gate Dragoon → 21 Nexus",
+"sum": "A few Dragoons poke the Terran early, then a natural Nexus at 21 supply. The standard PvT start.",
+"steps": [
+"Pylon",
+"Gateway",
+"Assimilator",
+"Cybernetics Core",
+"Pylon",
+"Dragoon + Dragoon range upgrade",
+"Nexus (natural)",
+"More Gateways, Robotics or Citadel"
+],
+"pros": [
+"Range-upgraded Dragoons handle Vultures and Marines",
+"Stable natural",
+"Most PvT builds start here"
+],
+"cons": [
+"Hard to break sieged Tanks with Dragoons alone",
+"Spider Mines can wipe several Dragoons",
+"Thin army at Nexus timing"
+],
+"tip": "Don't walk Dragoons over mines. An early Observer reveals mines and the Terran's build.",
+"when": "The default start vs Terran."
+},
+{
+"n": "1 Gate Dark Templar",
+"sum": "Get invisible Dark Templar early and wipe out workers and units before the opponent has detection.",
+"steps": [
+"Pylon",
+"Gateway",
+"Assimilator",
+"Cybernetics Core",
+"Citadel of Adun",
+"Templar Archives",
+"2 Dark Templar → enemy main and natural"
+],
+"pros": [
+"Almost a win if the opponent isn't ready",
+"Even if held, forces spending on detection",
+"Flows naturally into High Templar"
+],
+"cons": [
+"Easily stopped by Turrets, Cannons or Observers if scouted",
+"Heavy tech spending, small army",
+"A failure gives the opponent lots of time"
+],
+"tip": "Keep enemy scouts out of your main while teching. If they see the Templar Archives, they will prepare.",
+"when": "When the opponent scouts poorly."
+}
+],
+"gloss": [
+[
+"Supply",
+"How many slots your units take. Most build numbers mean this."
+],
+[
+"Supply Depot / Overlord / Pylon",
+"What raises your supply cap. Without them you can't make units."
+],
+[
+"Natural",
+"The second base right outside your main."
+],
+[
+"Expansion / FE",
+"A new base at another resource area. FE = fast expand."
+],
+[
+"Gas",
+"Vespene gas. The second resource, for advanced units and upgrades."
+],
+[
+"Tech",
+"Building higher-tier buildings to unlock better units."
+],
+[
+"Rush",
+"Attacking early to end the game or gain a big lead."
+],
+[
+"All-in",
+"Betting everything on an attack. Usually lost if held."
+],
+[
+"Harass",
+"Hitting workers or weak spots to deal damage bit by bit."
+],
+[
+"Scouting",
+"Checking what the opponent is doing, with a worker or unit."
+],
+[
+"Detector",
+"Lets you see invisible units: Turret, Spore, Cannon, Observer, Overlord, etc."
+],
+[
+"Upgrade",
+"Research that makes units stronger, e.g. range upgrade."
+],
+[
+"Timing",
+"A short window when you are stronger than the opponent. Attack then."
+],
+[
+"Wall-off",
+"Placing buildings as a wall to block or narrow a path."
+],
+[
+"Micro",
+"Controlling units by hand during a fight."
+],
+[
+"Drop",
+"Flying units in a transport and dropping them behind the enemy base."
+]
+],
+"tips": [
+[
+"Never stop making workers",
+"Early games are mostly decided by worker count. Keep checking that your base buildings aren't idle."
+],
+[
+"Don't get supply blocked",
+"Make Supply Depots, Overlords and Pylons just before you're full (2–4 slots left)."
+],
+[
+"Always scout",
+"You can only adapt if you know what they're doing. Send a worker around 9–12 supply."
+],
+[
+"Don't bank resources",
+"If you have over 500 minerals, you should already have spent them on buildings or units."
+],
+[
+"Learn one build first",
+"Pick one build per race and play it the same way about 10 times. Once it's automatic, you can watch your opponent."
+]
+]
 }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4드론 저글링 빌드 순서와 장단점 (vs 테란 · vs 프로토스 · vs 저그) | 스타크래프트 빌드 도감</title>
+<meta name="description" content="저그 4드론 저글링: 게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시. 인구수별 빌드 순서, 장점·단점, 초보 팁 정리.">
+<link rel="canonical" href="https://bjhpig2-hub.github.io/sc-builds/builds/z-4pool.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#12111b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312111b'/%3E%3Ccircle cx='22' cy='26' r='9' fill='%235fb0ff'/%3E%3Ccircle cx='42' cy='26' r='9' fill='%23d067e0'/%3E%3Ccircle cx='32' cy='44' r='9' fill='%23f2c150'/%3E%3C/svg%3E">
+<meta property="og:type" content="article"><meta property="og:site_name" content="스타크래프트 빌드 도감">
+<meta property="og:title" content="4드론 저글링 빌드 순서와 장단점"><meta property="og:description" content="게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시.">
+<meta property="og:url" content="https://bjhpig2-hub.github.io/sc-builds/builds/z-4pool.html"><meta property="og:image" content="https://bjhpig2-hub.github.io/sc-builds/og.png"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"4드론 저글링 빌드 순서와 장단점","description":"게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시.","inLanguage":"ko","mainEntityOfPage":"https://bjhpig2-hub.github.io/sc-builds/builds/z-4pool.html","image":"https://bjhpig2-hub.github.io/sc-builds/og.png","author":{"@type":"Organization","name":"스타크래프트 빌드 도감","url":"https://bjhpig2-hub.github.io/sc-builds/"},"publisher":{"@type":"Organization","name":"스타크래프트 빌드 도감","url":"https://bjhpig2-hub.github.io/sc-builds/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"빌드 도감","item":"https://bjhpig2-hub.github.io/sc-builds/"},{"@type":"ListItem","position":2,"name":"저그","item":"https://bjhpig2-hub.github.io/sc-builds/"},{"@type":"ListItem","position":3,"name":"4드론 저글링","item":"https://bjhpig2-hub.github.io/sc-builds/builds/z-4pool.html"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12111b;--bg2:#1b1a27;--line:#2e2c40;--ink:#ecebf3;--mut:#a9a6bd;--c:#d067e0;--good:#6fdc9a;--bad:#ff7a7a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--ink);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+header{border-bottom:1px solid var(--line);background:radial-gradient(900px 400px at 85% -20%,#2a2150 0%,transparent 60%)}
+.site{display:block;padding:16px 0 0;font-family:"Black Han Sans",sans-serif;font-size:20px;text-decoration:none}
+.crumb{font-size:14px;color:var(--mut);margin:18px 0 6px}.crumb a{color:var(--mut)}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px);padding-bottom:6px}.lead{color:var(--mut);font-size:17px;max-width:680px;margin:10px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:28px}.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#25233a;color:#d8d5ea;white-space:nowrap}.tag.rc{background:var(--c);color:#111;font-weight:700}.stars{color:#f2c150}.stars i{font-style:normal;color:#4a4760}
+main section{padding:28px 0;border-bottom:1px solid var(--line)}h2{font-size:28px;margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;max-width:640px}.steps li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.steps .s{font-family:"Black Han Sans",sans-serif;font-size:30px;color:var(--c);text-align:right;line-height:1}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.pc h2{font-size:24px}.pro h2{color:var(--good)}.con h2{color:var(--bad)}.pc ul{margin:0;padding-left:1.2em}.pc li{margin:6px 0}
+@media(max-width:620px){.pc{grid-template-columns:1fr}}
+.box{background:var(--bg2);border-left:4px solid var(--c);border-radius:10px;padding:14px 16px;margin:0 0 12px}.box b{color:var(--c)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:0}.rel a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:44px}.rel small{display:block;color:var(--mut)}
+.back{display:inline-block;margin:28px 0;font-weight:700;color:var(--c)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="site" href="../">스타크래프트 빌드 도감</a>
+<nav class="crumb" aria-label="현재 위치"><a href="../">빌드 도감</a> › 저그 › 4드론 저글링</nav>
+<h1>4드론 저글링</h1><p class="lead">게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시.</p><div class="tags"><span class="tag rc">저그</span><span class="tag">vs 테란 · vs 프로토스 · vs 저그</span><span class="tag">올인</span><span class="tag stars">★<i>★★</i> 쉬움</span></div></div></header>
+<main class="wrap">
+<section><h2>빌드 순서</h2><ol class="steps"><li><span class="s">4</span><span class="tx">미네랄 200 모이면 바로 스포닝풀</span></li><li><span class="s">→</span><span class="tx">라바 3개로 저글링 3쌍</span></li><li><span class="s">→</span><span class="tx">저글링이 나오면 바로 상대 본진으로</span></li><li><span class="s">→</span><span class="tx">드론 몇 기도 같이 데려가면 더 강함</span></li><li><span class="s">→</span><span class="tx">이후 드론 생산, 오버로드</span></li></ol><p style="color:var(--mut);font-size:14px;margin:12px 0 0">숫자는 인구수입니다. 화살표(→)는 앞 단계가 끝나는 대로 바로 하라는 뜻이에요. 사이에는 일꾼을 계속 생산하세요.</p></section>
+<section class="pc"><div class="pro"><h2>장점</h2><ul><li>가장 빠른 공격. 상대가 모르면 그대로 끝남</li><li>빌드가 아주 짧아 외우기 쉬움</li><li>상대의 정찰 습관을 깨뜨릴 수 있음</li></ul></div><div class="con"><h2>단점</h2><ul><li>막히면 경제 차이로 사실상 패배</li><li>테란 벙커, 프로토스 질럿+일꾼 방어에 막히기 쉬움</li><li>올인이라 연습 효과가 적음</li></ul></div></section>
+<section><h2>언제 쓰고, 무엇을 조심하나요?</h2><div class="box"><b>언제 쓰나요?</b> 깜짝 승리를 노릴 때. 자주 쓰면 읽힙니다.</div><div class="box"><b>초보 팁</b> 일꾼보다 일꾼을 지키려 달려드는 유닛을 먼저 노리세요. 저글링은 여러 방향에서 감싸야 강합니다.</div></section>
+<section><h2>다른 저그 빌드</h2><ul class="rel"><li><a href="z-12hatch.html">12앞마당 (12앞 11풀 10가스)<small>vs 테란 · vs 프로토스 · 보통</small></a></li><li><a href="z-9pool-speed.html">9발업 저글링<small>vs 저그 · 보통</small></a></li><li><a href="z-3hatch-muta.html">3해처리 뮤탈<small>vs 테란 · 어려움</small></a></li><li><a href="z-3hatch-hydra.html">3해처리 히드라<small>vs 프로토스 · 보통</small></a></li></ul></section>
+<a class="back" href="../">← 전체 빌드 목록과 용어 사전 보기</a>
+</main>
+<footer><div class="wrap"><nav><a href="../about.html">소개</a><a href="../privacy.html">개인정보처리방침</a><a href="https://github.com/bjhpig2-hub/sc-builds/issues">문의</a></nav>스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다. 스타크래프트: 리마스터(브루드워) 기준이며 인구수 타이밍은 맵과 상황에 따라 1~2 정도 달라질 수 있습니다.</div></footer>
+</body>
+</html>
