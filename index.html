@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>스타 빌드 도감</title>
+<title>스타크래프트 빌드 도감</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Russo+One&family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 친절한 선배가 옆에서 알려주는 전략 노트. 쉬운 말, 숫자는 크게.
    IDEA: 게임 속 '빌드 큐' 패널 — 인구수 숫자를 따라 한 줄씩 체크하는 작전 카드.
    PICTURE: 세 종족 선택 패널(직접 그린 기하 문양) + 펼치면 인구수 타임라인.
-   COLOUR/TYPE: 우주 밤하늘 바탕, 테란 강철청·저그 보라·프로토스 금색. Black Han Sans + Noto Sans KR.
-   LAYOUT: 상단 종족 선택 → 필터 → 빌드 카드 목록 → 용어 사전 → 공통 팁. */
-:root{color-scheme:dark;--bg:#12111b;--bg2:#1b1a27;--line:#2e2c40;--ink:#ecebf3;--mut:#a9a6bd;--t:#5fb0ff;--z:#d067e0;--p:#f2c150;--good:#6fdc9a;--bad:#ff7a7a}
+   COLOUR/TYPE: 우주 밤하늘 바탕, 테란 강철청·저그 보라·프로토스 금색. Black Han Sans / Russo One + Noto Sans.
+   LAYOUT: 상단(언어 선택 우측 상단) 종족 선택 → 필터 → 빌드 카드 → 용어 사전 → 공통 팁. */
+:root{color-scheme:dark;--bg:#12111b;--bg2:#1b1a27;--line:#2e2c40;--ink:#ecebf3;--mut:#a9a6bd;--t:#5fb0ff;--z:#d067e0;--p:#f2c150;--good:#6fdc9a;--bad:#ff7a7a;--hf:"Black Han Sans","Noto Sans KR",sans-serif}
+:root:not([lang=ko]){--hf:"Russo One","Noto Sans","Noto Sans KR",sans-serif}
+:root[lang^=zh]{--hf:"Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+:root[lang^=zh] :is(h1,h2,h3,.race b){font-weight:700}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--p);outline-offset:2px}
-html{scroll-padding-top:20px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -26,35 +28,47 @@ html{scroll-padding-top:20px}
 
 <style>
 .hero{background:radial-gradient(1200px 500px at 80% -10%,#2a2150 0%,transparent 60%),radial-gradient(800px 400px at 0% 0%,#14304a 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(34px,6vw,56px)}
-.hero p.lead{color:var(--mut);max-width:640px;margin:12px 0 0;font-size:17px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hero h1{font-size:clamp(32px,6vw,56px)}
+.hero p.lead{color:var(--mut);max-width:660px;margin:12px 0 0;font-size:17px}
+.lang{flex:none;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 4px 0 12px}
+.lang svg{width:18px;height:18px;flex:none}
+.lang select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9a6bd' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:0;color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;min-height:44px;padding:0 32px 0 4px;cursor:pointer}
+.lang select option{background:var(--bg2);color:var(--ink)}
 .races{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
-.race{position:relative;text-align:left;background:linear-gradient(160deg,var(--bg2),#15141f);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
+.race{text-align:left;background:linear-gradient(160deg,var(--bg2),#15141f);border:2px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s}
 .race:hover{transform:translateY(-3px)}
 .race svg{width:72px;height:72px}
-.race b{font-family:"Black Han Sans";font-weight:400;font-size:26px;display:block}
+.race b{font-family:var(--hf);font-weight:400;font-size:26px;display:block;line-height:1.2}
 .race small{color:var(--mut);font-size:14px}
 .race[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 12px 40px -12px var(--c)}
 .race[data-r=T]{--c:var(--t)}.race[data-r=Z]{--c:var(--z)}.race[data-r=P]{--c:var(--p)}.race[data-r=all]{--c:#ecebf3}
 @media(max-width:760px){.races{grid-template-columns:repeat(2,minmax(0,1fr))}.race{min-height:140px}.race svg{width:56px;height:56px}}
+@media(max-width:560px){.top{flex-direction:column-reverse}.lang{align-self:flex-end}}
 </style>
 <header class="band hero">
  <div class="wrap">
-  <h1>스타크래프트 빌드 도감</h1>
-  <p class="lead">처음 시작하는 사람을 위한 빌드 정리. 종족을 고르고, 상대 종족을 고르고, 인구수 숫자대로 따라만 하세요. 빌드마다 장점·단점과 초보 팁을 같이 적어 두었습니다.</p>
-  <div class="races" id="races" role="group" aria-label="내 종족 선택">
+  <div class="top">
+   <div><h1 data-i="h1">스타크래프트 빌드 도감</h1>
+   <p class="lead" data-i="lead">처음 시작하는 사람을 위한 빌드 정리. 종족을 고르고, 상대 종족을 고르고, 인구수 숫자대로 따라만 하세요. 빌드마다 장점·단점과 초보 팁을 같이 적어 두었습니다.</p></div>
+   <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#a9a6bd" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#a9a6bd" stroke-width="2"/></svg>
+    <select id="langSel" aria-label="Language / 언어">
+     <option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pl">Polski</option><option value="es">Español</option><option value="pt">Português</option>
+    </select></label>
+  </div>
+  <div class="races" id="races" role="group">
    <button class="race" data-r="all" aria-pressed="true">
     <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#ecebf3" stroke-width="3" opacity=".5"/><circle cx="24" cy="30" r="8" fill="#5fb0ff"/><circle cx="48" cy="30" r="8" fill="#d067e0"/><circle cx="36" cy="50" r="8" fill="#f2c150"/></svg>
-    <span><b>전체</b><small id="cnt-all"></small></span></button>
+    <span><b data-i="all">전체</b><small id="cnt-all"></small></span></button>
    <button class="race" data-r="T" aria-pressed="false">
     <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 6 62 20v32L36 66 10 52V20Z" fill="#163452" stroke="#5fb0ff" stroke-width="3"/><path d="M22 30l14-8 14 8M22 42l14-8 14 8" fill="none" stroke="#9fd0ff" stroke-width="4" stroke-linejoin="round"/><path d="M36 50v8" stroke="#5fb0ff" stroke-width="4"/></svg>
-    <span><b>테란</b><small id="cnt-T"></small></span></button>
+    <span><b data-i="T">테란</b><small id="cnt-T"></small></span></button>
    <button class="race" data-r="Z" aria-pressed="false">
     <svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="44" rx="22" ry="18" fill="#3a1640"/><path d="M14 40C10 22 20 10 28 8c-4 10-2 20 4 26M58 40c4-18-6-30-14-32 4 10 2 20-4 26M36 30C34 18 36 10 36 4c2 8 6 16 2 26" fill="#d067e0"/><circle cx="29" cy="46" r="4" fill="#ffb3f2"/><circle cx="43" cy="46" r="4" fill="#ffb3f2"/></svg>
-    <span><b>저그</b><small id="cnt-Z"></small></span></button>
+    <span><b data-i="Z">저그</b><small id="cnt-Z"></small></span></button>
    <button class="race" data-r="P" aria-pressed="false">
     <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 4 54 36 36 68 18 36Z" fill="#4a3810"/><path d="M36 4 54 36H18Z" fill="#f2c150"/><path d="M36 14 46 34H26Z" fill="#fff1c4"/><path d="M8 36h12M52 36h12" stroke="#7fe8ff" stroke-width="3" stroke-linecap="round"/></svg>
-    <span><b>프로토스</b><small id="cnt-P"></small></span></button>
+    <span><b data-i="P">프로토스</b><small id="cnt-P"></small></span></button>
   </div>
  </div>
 </header>
@@ -63,14 +77,14 @@ html{scroll-padding-top:20px}
 .how{background:var(--bg2);border-bottom:1px solid var(--line)}
 .how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .how h3{font-size:20px;margin-bottom:6px}.how p{margin:0;color:var(--mut);font-size:15px}
-.how .num{font-family:"Black Han Sans";font-size:40px;color:var(--p);line-height:1}
+.how .num{font-family:"Black Han Sans",sans-serif;font-size:40px;color:var(--p);line-height:1}
 @media(max-width:760px){.how .wrap{grid-template-columns:1fr}}
 </style>
-<section class="band how" aria-label="빌드 읽는 법">
+<section class="band how">
  <div class="wrap">
-  <div><div class="num">12</div><h3>숫자는 인구수</h3><p>“12 해처리”는 인구수(화면 오른쪽 위 숫자)가 12가 되면 해처리를 지으라는 뜻이에요. 그 사이엔 일꾼을 계속 뽑으면 됩니다.</p></div>
-  <div><div class="num">→</div><h3>화살표는 “그다음”</h3><p>숫자 없이 화살표만 있으면 앞 건물이 완성되거나 자원이 모이는 대로 바로 하라는 뜻이에요.</p></div>
-  <div><div class="num">✓</div><h3>눌러서 체크하며 연습</h3><p>빌드를 펼치고 각 줄을 누르면 체크가 됩니다. AI 상대로 한 판씩 하면서 순서를 몸에 익혀 보세요.</p></div>
+  <div><div class="num">12</div><h3 data-i="how1h">숫자는 인구수</h3><p data-i="how1p">“12 해처리”는 인구수(화면 오른쪽 위 숫자)가 12가 되면 해처리를 지으라는 뜻이에요. 그 사이엔 일꾼을 계속 뽑으면 됩니다.</p></div>
+  <div><div class="num">→</div><h3 data-i="how2h">화살표는 “그다음”</h3><p data-i="how2p">숫자 없이 화살표만 있으면 앞 건물이 완성되거나 자원이 모이는 대로 바로 하라는 뜻이에요.</p></div>
+  <div><div class="num">✓</div><h3 data-i="how3h">눌러서 체크하며 연습</h3><p data-i="how3p">빌드를 펼치고 각 줄을 누르면 체크가 됩니다. AI 상대로 한 판씩 하면서 순서를 몸에 익혀 보세요.</p></div>
  </div>
 </section>
 
@@ -80,16 +94,16 @@ html{scroll-padding-top:20px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg>span{color:var(--mut);font-size:14px;margin-right:2px}
 .chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.search{flex:1 1 200px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px "Noto Sans KR";padding:0 14px}
+.search{flex:1 1 200px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;padding:0 14px}
 @media(max-width:900px){.tools{position:static}}
 </style>
-<nav class="tools" aria-label="빌드 필터">
+<nav class="tools">
  <div class="wrap">
-  <div class="seg" id="vs"><span>상대</span>
-   <button class="chip" data-v="all" aria-pressed="true">모두</button><button class="chip" data-v="T" aria-pressed="false">vs 테란</button><button class="chip" data-v="Z" aria-pressed="false">vs 저그</button><button class="chip" data-v="P" aria-pressed="false">vs 프로토스</button></div>
-  <div class="seg" id="df"><span>난이도</span>
-   <button class="chip" data-d="0" aria-pressed="true">전부</button><button class="chip" data-d="1" aria-pressed="false">쉬움</button><button class="chip" data-d="2" aria-pressed="false">보통</button><button class="chip" data-d="3" aria-pressed="false">어려움</button></div>
-  <input class="search" id="q" type="search" placeholder="빌드 이름·유닛 검색 (예: 뮤탈, 다크)" aria-label="빌드 검색">
+  <div class="seg" id="vs"><span data-i="vs">상대</span>
+   <button class="chip" data-v="all" aria-pressed="true" data-i="any">모두</button><button class="chip" data-v="T" aria-pressed="false"></button><button class="chip" data-v="Z" aria-pressed="false"></button><button class="chip" data-v="P" aria-pressed="false"></button></div>
+  <div class="seg" id="df"><span data-i="diff">난이도</span>
+   <button class="chip" data-d="0" aria-pressed="true" data-i="dAll">전부</button><button class="chip" data-d="1" aria-pressed="false" data-i="d1">쉬움</button><button class="chip" data-d="2" aria-pressed="false" data-i="d2">보통</button><button class="chip" data-d="3" aria-pressed="false" data-i="d3">어려움</button></div>
+  <input class="search" id="q" type="search">
  </div>
 </nav>
 
@@ -97,27 +111,28 @@ html{scroll-padding-top:20px}
 .list{display:grid;gap:14px;margin-top:6px}
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .meta h2{font-size:clamp(26px,3.4vw,36px)}.meta p{margin:0;color:var(--mut)}
+.note{margin:-6px 0 16px;color:var(--mut);font-size:14px}
 .card{background:var(--bg2);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;overflow:hidden}
 .card[data-r=T]{--c:var(--t)}.card[data-r=Z]{--c:var(--z)}.card[data-r=P]{--c:var(--p)}
 .card summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
 .card summary::-webkit-details-marker{display:none}
-.card h3{font-size:24px}
+.card h3{font-size:24px;line-height:1.2}
 .card .sum{grid-column:1/-1;color:var(--mut);margin:0;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:#25233a;color:#d8d5ea;white-space:nowrap}
 .tag.rc{background:var(--c);color:#111;font-weight:700}
-.stars{white-space:nowrap;color:var(--p);font-size:15px}.stars i{font-style:normal;color:#4a4760}
+.stars{color:var(--p)}.stars i{font-style:normal;color:#4a4760}
 .open{font-size:14px;color:var(--mut);white-space:nowrap}.card[open] .open{color:var(--c)}
 .body{border-top:1px solid var(--line);padding:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
 @media(max-width:820px){.body{grid-template-columns:1fr}}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 6px;border-radius:8px;cursor:pointer;border-bottom:1px dashed var(--line)}
 .steps li:hover{background:#232134}
-.steps .s{font-family:"Black Han Sans";font-size:26px;color:var(--c);text-align:right;line-height:1}
+.steps .s{font-family:"Black Han Sans",sans-serif;font-size:26px;color:var(--c);text-align:right;line-height:1}
 .steps li.done{opacity:.45}.steps li.done .tx{text-decoration:line-through}
 .steps .tx::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--mut);border-radius:4px;margin-right:8px;vertical-align:-2px}
 .steps li.done .tx::before{background:var(--good);border-color:var(--good)}
-.bh{font-size:17px;margin:0 0 8px;font-family:"Noto Sans KR";font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bh{font-size:17px;margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .reset{font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;min-height:32px}
 .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:520px){.pc{grid-template-columns:1fr}}
@@ -129,152 +144,124 @@ html{scroll-padding-top:20px}
 </style>
 <main class="band">
  <div class="wrap">
-  <div class="meta"><h2 id="ttl">모든 빌드</h2><p id="count"></p></div>
-  <p style="margin:-6px 0 16px;color:var(--mut);font-size:14px">스타크래프트: 리마스터(브루드워) 기준입니다. 인구수 타이밍은 가장 흔히 쓰는 값이며, 맵과 상황에 따라 1~2 정도 달라질 수 있어요.</p>
+  <div class="meta"><h2 id="ttl"></h2><p id="count"></p></div>
+  <p class="note" data-i="note">스타크래프트: 리마스터(브루드워) 기준입니다. 인구수 타이밍은 가장 흔히 쓰는 값이며, 맵과 상황에 따라 1~2 정도 달라질 수 있어요.</p>
   <div class="list" id="list"></div>
  </div>
 </main>
 
 <style>
 .gloss{background:var(--bg2);border-top:1px solid var(--line)}
-.gloss h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:16px}
+.gloss h2,.tips h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:16px}
 .terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .term{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .term b{display:block;font-size:17px}.term span{color:var(--mut);font-size:15px}
-</style>
-<section class="band gloss" id="glossary">
- <div class="wrap">
-  <h2>초보용 용어 사전</h2>
-  <div class="terms" id="terms"></div>
- </div>
-</section>
-
-<style>
-.tips h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:16px}
 .tipg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .tipg div{border-top:4px solid var(--p);padding-top:10px}
 .tipg h3{font-size:20px;margin-bottom:4px}.tipg p{margin:0;color:var(--mut);font-size:15px}
 footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 </style>
-<section class="band tips">
- <div class="wrap">
-  <h2>어떤 빌드를 쓰든 지켜야 할 5가지</h2>
-  <div class="tipg">
-   <div><h3>일꾼은 쉬지 않고</h3><p>초반 승패의 대부분은 일꾼 수에서 갈립니다. 본진 건물이 놀고 있지 않은지 계속 확인하세요.</p></div>
-   <div><h3>인구 막힘 금지</h3><p>서플라이·오버로드·파일런은 인구가 다 차기 직전(남은 칸 2~4)에 미리 만들어 두세요.</p></div>
-   <div><h3>정찰은 필수</h3><p>상대가 뭘 하는지 알아야 빌드를 바꿀 수 있어요. 일꾼 하나로 9~12 인구 즈음 정찰을 보내세요.</p></div>
-   <div><h3>자원은 쌓아두지 않기</h3><p>미네랄이 500 넘게 쌓였다면 건물이나 유닛으로 바꿀 때가 지난 것입니다.</p></div>
-   <div><h3>한 빌드부터 익히기</h3><p>종족마다 빌드 하나를 골라 10판 정도 똑같이 해 보세요. 순서가 손에 익어야 상대를 볼 여유가 생깁니다.</p></div>
-  </div>
- </div>
-</section>
-<footer><div class="wrap">스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다.</div></footer>
+<section class="band gloss"><div class="wrap"><h2 data-i="glossH">초보용 용어 사전</h2><div class="terms" id="terms"></div></div></section>
+<section class="band tips"><div class="wrap"><h2 data-i="tipsH">어떤 빌드를 쓰든 지켜야 할 5가지</h2><div class="tipg" id="tips"></div></div></section>
+<footer><div class="wrap" data-i="footer">스타크래프트는 Blizzard Entertainment의 게임입니다. 이 페이지는 개인이 정리한 비공식 공략 노트입니다.</div></footer>
 
 <script>
 {
+/* 언어와 무관한 빌드 데이터: 종족, 상대, 난이도, 스타일, 단계별 인구수 */
 const B=[
-{r:'T',n:'원배럭 더블',vs:['Z','P'],d:2,st:['운영'],u:'마린',sum:'배럭 하나만 짓고 빠르게 앞마당에 커맨드센터를 올려 자원에서 앞서는 표준 빌드.',
-steps:[['9','서플라이 디폿'],['11','배럭'],['15','커맨드센터 (앞마당)'],['→','마린 생산 시작, 앞마당에 벙커'],['16','서플라이 디폿'],['→','가스(리파이너리) → 아카데미 또는 팩토리로 이어가기']],
-pros:['일꾼과 자원이 빨리 늘어 중반이 편해짐','상대가 무난하게 나오면 확실히 앞서감','이후 메카닉·바이오닉 어느 쪽으로도 갈 수 있음'],
-cons:['4드론·9풀 같은 빠른 저글링 러시에 약함','벙커를 늦게 지으면 앞마당이 그대로 무너짐','초반 병력이 적어 정찰 실패 시 위험'],
-tip:'저그 상대로는 정찰 일꾼이 스포닝풀을 빨리 봤다면(9풀 이하) 커맨드센터를 미루고 마린+벙커부터.',when:'상대가 빠른 러시를 하지 않을 것 같을 때, 운영으로 이기고 싶을 때.'},
-{r:'T',n:'투배럭 아카데미 (마린·메딕)',vs:['Z'],d:1,st:['공격'],u:'마린 메딕 스팀팩',sum:'마린과 메딕을 모아 스팀팩 연구가 끝나는 순간 한 번에 밀고 들어가는 쉬운 공격 빌드.',
-steps:[['9','서플라이 디폿'],['11','배럭'],['12','가스'],['14','두 번째 배럭'],['→','아카데미'],['→','스팀팩 연구 + 메딕 생산'],['→','마린 12 + 메딕 4 정도 모이면 공격']],
-pros:['유닛이 단순해 초보도 바로 쓸 수 있음','스팀팩 마린은 초반 저글링·히드라를 잘 이김','공격 타이밍이 분명해서 연습 목표 잡기 쉬움'],
-cons:['멀티가 늦어 막히면 뒤가 약함','럴커·디파일러(다크스웜)가 나오면 막힘','메딕 없이 스팀팩을 쓰면 체력이 금방 줄어듦'],
-tip:'스팀팩은 싸우기 직전에 눌러야 해요. 미리 누르면 체력만 깎입니다. 공격 갈 때 커맨드센터도 하나 올려 두세요.',when:'저그 상대로 빨리 승부를 보고 싶을 때.'},
-{r:'T',n:'팩토리 더블',vs:['P'],d:2,st:['운영'],u:'탱크 벌처 시즈모드',sum:'팩토리로 탱크(시즈모드)를 먼저 갖추고 앞마당을 먹는 프로토스전 기본 빌드.',
-steps:[['9','서플라이 디폿'],['11','배럭'],['12','가스'],['15','팩토리'],['16','서플라이 디폿'],['→','탱크 생산 + 시즈모드 연구'],['20','커맨드센터 (앞마당)'],['→','두 번째 팩토리, 벌처 마인 연구']],
-pros:['시즈 탱크는 드라군·질럿을 멀리서 잡아줌','앞마당을 안전하게 지킬 수 있음','테란 메카닉의 기본기를 익히기 좋음'],
-cons:['초반 드라군 압박 때 탱크가 늦으면 힘듦','셔틀·리버 견제에 일꾼이 쉽게 잡힘','탱크를 시즈 안 하면 아무 쓸모가 없음'],
-tip:'탱크는 반드시 시즈모드로 언덕이나 입구 뒤에 세워 두세요. 벌처의 스파이더 마인은 길목에 깔아 두면 경보 역할도 합니다.',when:'프로토스를 상대로 가장 무난하게 시작하고 싶을 때.'},
-{r:'T',n:'원팩 원스타',vs:['T'],d:3,st:['운영','견제'],u:'탱크 레이스 드랍십',sum:'팩토리와 스타포트를 하나씩 올려 탱크로 지키며 레이스나 드랍십으로 흔드는 테테전 빌드.',
-steps:[['9','서플라이 디폿'],['11','배럭'],['12','가스'],['15','팩토리'],['→','탱크 1기 + 시즈모드'],['→','스타포트'],['→','레이스 또는 드랍십'],['→','커맨드센터 (앞마당)']],
-pros:['지상·공중 둘 다 대응 가능','드랍십으로 상대 일꾼을 노릴 수 있음','테테전에서 정보 싸움에 유리'],
-cons:['손이 많이 가서 초보에게 어려움','투배럭 같은 빠른 공격엔 병력이 모자람','레이스를 잃으면 손해가 큼'],
-tip:'테테전은 서두르지 않는 쪽이 이기는 경우가 많아요. 탱크 라인을 조금씩 앞으로 밀고, 미사일 터렛으로 드랍을 막으세요.',when:'같은 테란과 싸울 때 기본기 위주로.'},
-{r:'T',n:'BBS 벙커링',vs:['Z','P','T'],d:1,st:['올인'],u:'마린 벙커 SCV',sum:'배럭 두 개를 아주 빨리 짓고 마린과 SCV로 상대 앞마당·본진에 벙커를 지어 끝내려는 러시.',
-steps:[['8','배럭'],['9','두 번째 배럭'],['10','서플라이 디폿'],['→','마린 계속 생산'],['→','SCV 3~4기와 마린을 데리고 상대 진영으로'],['→','상대 일꾼 근처에 벙커 짓고 마린 넣기']],
-pros:['따라 하기 매우 쉬움','상대가 대비 안 하면 몇 분 만에 끝남','상대의 수비 실력을 시험해 볼 수 있음'],
-cons:['막히면 일꾼이 너무 적어 거의 진다','정찰한 상대는 쉽게 대비함','실력 향상에는 큰 도움이 안 됨'],
-tip:'벙커를 짓는 SCV가 공격받으면 다른 SCV로 바로 이어서 짓게 하세요. 실패했다면 미련 없이 커맨드센터를 늘리며 운영으로 바꾸세요.',when:'가끔 상대의 허를 찌를 때. 연습용으로는 비추천.'},
-
-{r:'Z',n:'12앞마당 (12앞 11풀 10가스)',vs:['T','P'],d:2,st:['운영'],u:'저글링 드론',sum:'스포닝풀보다 앞마당 해처리를 먼저 지어 일꾼을 빠르게 늘리는 저그 표준 시작.',
-steps:[['9','오버로드'],['12','해처리 (앞마당)'],['11','스포닝풀'],['10','가스(익스트랙터)'],['→','저글링 2~3쌍, 오버로드'],['→','레어 또는 3번째 해처리로 이어가기']],
-pros:['저그 빌드 대부분이 여기서 시작해 활용도가 높음','자원이 빨라 중반 물량이 풍부','이후 뮤탈·히드라·럴커로 다 갈 수 있음'],
-cons:['BBS·2게이트 질럿 같은 빠른 러시에 위험','스포닝풀이 늦어 초반 병력이 없음','정찰을 안 하면 대응이 늦음'],
-tip:'숫자가 12→11→10으로 줄어드는 건 건물을 지을 때 드론이 하나씩 소모되기 때문이에요. 숫자 그대로 따라 하면 됩니다.',when:'테란·프로토스 상대의 기본 시작.'},
-{r:'Z',n:'9발업 저글링',vs:['Z'],d:2,st:['공격'],u:'저글링 발업',sum:'9 인구에 스포닝풀, 가스 100을 모아 저글링 이동 속도(발업)를 먼저 연구하는 저저전 빌드.',
-steps:[['9','스포닝풀'],['8','가스'],['9','오버로드'],['→','저글링 3쌍'],['→','가스 100 모이면 저글링 발업 연구'],['→','발업 저글링으로 상대 드론 압박, 그 뒤 앞마당']],
-pros:['저저전 초반 저글링 싸움에서 유리','빠른 발업 저글링은 견제력이 높음','상대 실수를 바로 응징 가능'],
-cons:['드론이 적어 자원이 부족해짐','상대가 성큰으로 막으면 손해','저글링 컨트롤이 필요함'],
-tip:'저저전은 초반 저글링 싸움에서 지면 바로 끝납니다. 발업 끝나기 전엔 무리하게 싸우지 말고, 발업 후 상대 드론을 노리세요.',when:'저그 대 저그에서.'},
-{r:'Z',n:'4드론 저글링',vs:['T','P','Z'],d:1,st:['올인'],u:'저글링',sum:'게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시.',
-steps:[['4','미네랄 200 모이면 바로 스포닝풀'],['→','라바 3개로 저글링 3쌍'],['→','저글링이 나오면 바로 상대 본진으로'],['→','드론 몇 기도 같이 데려가면 더 강함'],['→','이후 드론 생산, 오버로드']],
-pros:['가장 빠른 공격. 상대가 모르면 그대로 끝남','빌드가 아주 짧아 외우기 쉬움','상대의 정찰 습관을 깨뜨릴 수 있음'],
-cons:['막히면 경제 차이로 사실상 패배','테란 벙커, 프로토스 질럿+일꾼 방어에 막히기 쉬움','올인이라 연습 효과가 적음'],
-tip:'일꾼보다 일꾼을 지키려 달려드는 유닛을 먼저 노리세요. 저글링은 여러 방향에서 감싸야 강합니다.',when:'깜짝 승리를 노릴 때. 자주 쓰면 읽힙니다.'},
-{r:'Z',n:'3해처리 뮤탈',vs:['T'],d:3,st:['견제','운영'],u:'뮤탈리스크',sum:'해처리 3개로 자원을 받치며 뮤탈리스크를 한 번에 모아 테란 본진을 흔드는 저테전 대표 빌드.',
-steps:[['9','오버로드'],['12','해처리 (앞마당)'],['11','스포닝풀'],['10','가스'],['→','레어'],['→','3번째 해처리'],['→','스파이어'],['→','뮤탈 9~11기를 한 번에 생산해 견제']],
-pros:['뮤탈의 기동력으로 상대를 계속 흔들 수 있음','테란이 터렛·병력을 본진에 묶게 만듦','성공하면 큰 이득 + 시간 벌기'],
-cons:['뭉쳐 다니는 뮤탈 컨트롤이 어려움','마린·메딕이 많으면 뮤탈이 쉽게 녹음','뮤탈을 다 잃으면 지상군이 부족해짐'],
-tip:'뮤탈은 한 마리씩 나오게 하지 말고 반드시 동시에 모아 출발하세요. 터렛이 많은 곳은 피하고 SCV와 메딕을 노립니다.',when:'테란 상대로 주도권을 잡고 싶을 때.'},
-{r:'Z',n:'3해처리 히드라',vs:['P'],d:2,st:['공격','운영'],u:'히드라리스크',sum:'해처리 3개에서 히드라리스크를 쏟아내 업그레이드가 끝나는 타이밍에 대규모로 공격하는 빌드.',
-steps:[['9','오버로드'],['12','해처리 (앞마당)'],['11','스포닝풀'],['10','가스'],['→','3번째 해처리'],['→','히드라리스크 덴'],['→','히드라 이동속도·사거리 업그레이드'],['→','히드라 대량 생산 후 공격']],
-pros:['히드라는 지상·공중 다 공격해 대응 범위가 넓음','프로토스의 커세어·질럿을 잘 상대함','물량으로 밀어붙이기 쉬움'],
-cons:['리버·하이템플러(사이오닉 스톰)에 크게 당함','업그레이드 전에 싸우면 손해','디텍터 없는 상태에선 다크템플러에 취약'],
-tip:'히드라는 뭉치면 스톰 한 방에 녹아요. 넓게 펼쳐서 싸우고, 다크 템플러 대비로 오버로드를 병력과 함께 다니게 하세요.',when:'프로토스 상대로 힘 싸움을 하고 싶을 때.'},
-
-{r:'P',n:'2게이트 질럿',vs:['Z','P'],d:1,st:['공격'],u:'질럿',sum:'게이트웨이 두 개에서 질럿을 계속 뽑아 초반부터 압박하는 가장 쉬운 프로토스 빌드.',
-steps:[['8','파일런'],['10','게이트웨이'],['12','두 번째 게이트웨이'],['13','질럿'],['15','파일런'],['→','질럿 계속 생산, 4~5기 모이면 공격'],['→','공격하는 동안 가스 → 사이버네틱스 코어']],
-pros:['질럿은 튼튼하고 다루기 쉬움','저그 초반 저글링을 압도','공격하며 상대 빌드를 정찰하는 효과'],
-cons:['가스·테크가 늦어 중반이 약함','성큰·벙커가 지어지면 뚫기 어려움','멀티가 늦음'],
-tip:'질럿은 드론이나 일꾼을 노릴 때 가장 큰 이득을 봐요. 상대 방어 건물에 무작정 부딪히지 마세요.',when:'저그·프로토스 상대로 시원하게 시작하고 싶을 때.'},
-{r:'P',n:'포지 더블',vs:['Z'],d:2,st:['운영'],u:'포톤캐논',sum:'포지와 포톤캐논으로 앞마당을 지키며 빠르게 넥서스를 늘리는 프로토스의 저그전 표준.',
-steps:[['8','파일런 (앞마당 입구)'],['10','포지'],['14','넥서스 (앞마당)'],['→','포톤캐논 1~2개'],['→','게이트웨이'],['→','가스 → 사이버네틱스 코어 → 커세어 또는 질럿']],
-pros:['저그의 빠른 저글링을 캐논으로 안전하게 막음','앞마당이 빨라 자원에서 밀리지 않음','공격력 업그레이드를 일찍 시작 가능'],
-cons:['건물 배치(심시티)를 잘못하면 저글링이 그냥 들어옴','초반 유닛이 적어 정찰 저글링을 못 잡음','4드론 같은 극초반 러시엔 캐논이 늦을 수 있음'],
-tip:'파일런·포지·게이트웨이를 앞마당 입구에 벽처럼 붙여 지어 길목을 좁혀 두세요. 캐논은 그 벽 뒤에.',when:'저그 상대로 안정적으로 시작하고 싶을 때.'},
-{r:'P',n:'원게이트 드라군 → 21넥',vs:['T'],d:2,st:['운영'],u:'드라군',sum:'드라군 몇 기로 테란 초반을 견제하며 21 인구에 앞마당 넥서스를 올리는 프테전 기본.',
-steps:[['8','파일런'],['10','게이트웨이'],['12','가스'],['14','사이버네틱스 코어'],['15','파일런'],['→','드라군 + 드라군 사거리 업그레이드'],['21','넥서스 (앞마당)'],['→','게이트웨이 추가, 로보틱스 또는 시타델']],
-pros:['드라군 사거리 업그레이드로 벌처·마린을 잘 상대','앞마당이 안정적','프테전 대부분의 빌드가 여기서 출발'],
-cons:['탱크가 시즈하면 드라군만으론 뚫기 어려움','스파이더 마인에 드라군이 한 번에 터질 수 있음','넥서스 타이밍에 공격받으면 병력이 얇음'],
-tip:'드라군을 마인 위로 보내지 마세요. 옵저버를 빨리 뽑으면 마인과 상대 빌드를 다 볼 수 있습니다.',when:'테란 상대의 기본 시작.'},
-{r:'P',n:'원게이트 다크 템플러',vs:['T','P'],d:2,st:['견제','올인'],u:'다크 템플러',sum:'투명 유닛 다크 템플러를 일찍 만들어 상대가 감지할 수단이 없을 때 일꾼과 병력을 쓸어버리는 빌드.',
-steps:[['8','파일런'],['10','게이트웨이'],['12','가스'],['14','사이버네틱스 코어'],['→','시타델 오브 아둔'],['→','템플러 아카이브'],['→','다크 템플러 2기 생산 → 상대 본진·앞마당으로']],
-pros:['상대가 대비 못 하면 일꾼이 전멸해 사실상 승리','막혀도 상대가 디텍터에 자원을 쓰게 만듦','이후 하이템플러로 자연스럽게 연결'],
-cons:['정찰당하면 터렛·캐논·옵저버로 쉽게 막힘','테크에 자원을 많이 써서 병력이 적음','실패하면 상대에게 큰 시간 여유를 줌'],
-tip:'다크 템플러를 만드는 동안 상대 정찰 일꾼을 본진 안쪽에 못 들어오게 하세요. 템플러 아카이브를 들키면 대비합니다.',when:'상대가 정찰을 소홀히 할 때.'}
+{r:'T',vs:['Z','P'],d:2,st:['op'],sup:['9','11','15','→','16','→']},
+{r:'T',vs:['Z'],d:1,st:['atk'],sup:['9','11','12','14','→','→','→']},
+{r:'T',vs:['P'],d:2,st:['op'],sup:['9','11','12','15','16','→','20','→']},
+{r:'T',vs:['T'],d:3,st:['op','har'],sup:['9','11','12','15','→','→','→','→']},
+{r:'T',vs:['Z','P','T'],d:1,st:['allin'],sup:['8','9','10','→','→','→']},
+{r:'Z',vs:['T','P'],d:2,st:['op'],sup:['9','12','11','10','→','→']},
+{r:'Z',vs:['Z'],d:2,st:['atk'],sup:['9','8','9','→','→','→']},
+{r:'Z',vs:['T','P','Z'],d:1,st:['allin'],sup:['4','→','→','→','→']},
+{r:'Z',vs:['T'],d:3,st:['har','op'],sup:['9','12','11','10','→','→','→','→']},
+{r:'Z',vs:['P'],d:2,st:['atk','op'],sup:['9','12','11','10','→','→','→','→']},
+{r:'P',vs:['Z','P'],d:1,st:['atk'],sup:['8','10','12','13','15','→','→']},
+{r:'P',vs:['Z'],d:2,st:['op'],sup:['8','10','14','→','→','→']},
+{r:'P',vs:['T'],d:2,st:['op'],sup:['8','10','12','14','15','→','21','→']},
+{r:'P',vs:['T','P'],d:2,st:['har','allin'],sup:['8','10','12','14','→','→','→']}
 ];
-const R={T:'테란',Z:'저그',P:'프로토스'},S={T:'var(--t)',Z:'var(--z)',P:'var(--p)'};
-const G=[['인구수','현재 유닛이 차지한 칸 수. 빌드의 숫자는 대부분 이것.'],['서플라이 / 오버로드 / 파일런','종족별 인구수를 늘려주는 것. 부족하면 유닛을 못 뽑는다.'],['앞마당','본진 바로 앞의 두 번째 자원 지역.'],['멀티 / 더블','자원 지역에 기지를 하나 더 늘리는 것. 더블 = 빠른 앞마당.'],['가스','베스핀 가스. 고급 유닛·업그레이드에 필요한 두 번째 자원.'],['테크','상위 건물을 올려 더 좋은 유닛을 쓸 수 있게 되는 것.'],['러시','초반에 빠르게 공격해 끝내거나 큰 이득을 보려는 전략.'],['올인','모든 걸 공격에 건 전략. 막히면 지는 경우가 많다.'],['견제','상대 일꾼이나 약한 곳을 조금씩 쳐서 손해를 주는 것.'],['정찰','상대가 뭘 하는지 살펴보는 것. 일꾼이나 유닛을 보낸다.'],['디텍터','투명 유닛을 보는 수단. 터렛·스포어·캐논·옵저버·오버로드 등.'],['업그레이드 (사업)','연구로 유닛을 강화하는 것. 사거리 업그레이드 = 사업.'],['타이밍','상대보다 내가 강한 짧은 순간. 그때 공격한다.'],['심시티','건물을 벽처럼 배치해 길을 막거나 좁히는 것.'],['컨트롤','전투 중 유닛을 직접 움직이는 손 기술.'],['드랍','수송선에 유닛을 태워 상대 기지 뒤쪽에 내리는 공격.']];
+/* 한국어는 페이지에 내장, 다른 언어는 lang/<코드>.json */
+const KO={
+ui:{title:'스타크래프트 빌드 도감',all:'전체',T:'테란',Z:'저그',P:'프로토스',cnt:'빌드 {n}개',vsX:'vs {r}',search:'빌드 이름·유닛 검색 (예: 뮤탈, 다크)',allB:'모든 빌드',raceB:'{r} 빌드',count:'{n}개',open:'펼치기',close:'접기',order:'빌드 순서',reset:'체크 지우기',pros:'장점',cons:'단점',when:'언제 쓰나요?',tip:'초보 팁',empty:'조건에 맞는 빌드가 없어요. 필터를 바꿔 보세요.',races:'내 종족 선택',d1:'쉬움',d2:'보통',d3:'어려움'},
+styles:{op:'운영',atk:'공격',har:'견제',allin:'올인'},
+builds:[
+{n:'원배럭 더블',sum:'배럭 하나만 짓고 빠르게 앞마당에 커맨드센터를 올려 자원에서 앞서는 표준 빌드.',steps:['서플라이 디폿','배럭','커맨드센터 (앞마당)','마린 생산 시작, 앞마당에 벙커','서플라이 디폿','가스(리파이너리) → 아카데미 또는 팩토리로 이어가기'],pros:['일꾼과 자원이 빨리 늘어 중반이 편해짐','상대가 무난하게 나오면 확실히 앞서감','이후 메카닉·바이오닉 어느 쪽으로도 갈 수 있음'],cons:['4드론·9풀 같은 빠른 저글링 러시에 약함','벙커를 늦게 지으면 앞마당이 그대로 무너짐','초반 병력이 적어 정찰 실패 시 위험'],tip:'저그 상대로는 정찰 일꾼이 스포닝풀을 빨리 봤다면(9풀 이하) 커맨드센터를 미루고 마린+벙커부터.',when:'상대가 빠른 러시를 하지 않을 것 같을 때, 운영으로 이기고 싶을 때.'},
+{n:'투배럭 아카데미 (마린·메딕)',sum:'마린과 메딕을 모아 스팀팩 연구가 끝나는 순간 한 번에 밀고 들어가는 쉬운 공격 빌드.',steps:['서플라이 디폿','배럭','가스','두 번째 배럭','아카데미','스팀팩 연구 + 메딕 생산','마린 12 + 메딕 4 정도 모이면 공격'],pros:['유닛이 단순해 초보도 바로 쓸 수 있음','스팀팩 마린은 초반 저글링·히드라를 잘 이김','공격 타이밍이 분명해서 연습 목표 잡기 쉬움'],cons:['멀티가 늦어 막히면 뒤가 약함','럴커·디파일러(다크스웜)가 나오면 막힘','메딕 없이 스팀팩을 쓰면 체력이 금방 줄어듦'],tip:'스팀팩은 싸우기 직전에 눌러야 해요. 미리 누르면 체력만 깎입니다. 공격 갈 때 커맨드센터도 하나 올려 두세요.',when:'저그 상대로 빨리 승부를 보고 싶을 때.'},
+{n:'팩토리 더블',sum:'팩토리로 탱크(시즈모드)를 먼저 갖추고 앞마당을 먹는 프로토스전 기본 빌드.',steps:['서플라이 디폿','배럭','가스','팩토리','서플라이 디폿','탱크 생산 + 시즈모드 연구','커맨드센터 (앞마당)','두 번째 팩토리, 벌처 마인 연구'],pros:['시즈 탱크는 드라군·질럿을 멀리서 잡아줌','앞마당을 안전하게 지킬 수 있음','테란 메카닉의 기본기를 익히기 좋음'],cons:['초반 드라군 압박 때 탱크가 늦으면 힘듦','셔틀·리버 견제에 일꾼이 쉽게 잡힘','탱크를 시즈 안 하면 제 힘을 못 냄'],tip:'탱크는 반드시 시즈모드로 언덕이나 입구 뒤에 세워 두세요. 벌처의 스파이더 마인은 길목에 깔아 두면 경보 역할도 합니다.',when:'프로토스를 상대로 가장 무난하게 시작하고 싶을 때.'},
+{n:'원팩 원스타',sum:'팩토리와 스타포트를 하나씩 올려 탱크로 지키며 레이스나 드랍십으로 흔드는 테테전 빌드.',steps:['서플라이 디폿','배럭','가스','팩토리','탱크 1기 + 시즈모드','스타포트','레이스 또는 드랍십','커맨드센터 (앞마당)'],pros:['지상·공중 둘 다 대응 가능','드랍십으로 상대 일꾼을 노릴 수 있음','테테전에서 정보 싸움에 유리'],cons:['손이 많이 가서 초보에게 어려움','투배럭 같은 빠른 공격엔 병력이 모자람','레이스를 잃으면 손해가 큼'],tip:'테테전은 서두르지 않는 쪽이 이기는 경우가 많아요. 탱크 라인을 조금씩 앞으로 밀고, 미사일 터렛으로 드랍을 막으세요.',when:'같은 테란과 싸울 때 기본기 위주로.'},
+{n:'BBS 벙커링',sum:'배럭 두 개를 아주 빨리 짓고 마린과 SCV로 상대 진영에 벙커를 지어 끝내려는 러시.',steps:['배럭','두 번째 배럭','서플라이 디폿','마린 계속 생산','SCV 3~4기와 마린을 데리고 상대 진영으로','상대 일꾼 근처에 벙커 짓고 마린 넣기'],pros:['따라 하기 매우 쉬움','상대가 대비 안 하면 몇 분 만에 끝남','상대의 수비 실력을 시험해 볼 수 있음'],cons:['막히면 일꾼이 너무 적어 거의 진다','정찰한 상대는 쉽게 대비함','실력 향상에는 큰 도움이 안 됨'],tip:'벙커를 짓는 SCV가 공격받으면 다른 SCV로 바로 이어서 짓게 하세요. 실패했다면 미련 없이 커맨드센터를 늘리며 운영으로 바꾸세요.',when:'가끔 상대의 허를 찌를 때. 연습용으로는 비추천.'},
+{n:'12앞마당 (12앞 11풀 10가스)',sum:'스포닝풀보다 앞마당 해처리를 먼저 지어 일꾼을 빠르게 늘리는 저그 표준 시작.',steps:['오버로드','해처리 (앞마당)','스포닝풀','가스(익스트랙터)','저글링 2~3쌍, 오버로드','레어 또는 3번째 해처리로 이어가기'],pros:['저그 빌드 대부분이 여기서 시작해 활용도가 높음','자원이 빨라 중반 물량이 풍부','이후 뮤탈·히드라·럴커로 다 갈 수 있음'],cons:['BBS·2게이트 질럿 같은 빠른 러시에 위험','스포닝풀이 늦어 초반 병력이 없음','정찰을 안 하면 대응이 늦음'],tip:'숫자가 12→11→10으로 줄어드는 건 건물을 지을 때 드론이 하나씩 소모되기 때문이에요. 숫자 그대로 따라 하면 됩니다.',when:'테란·프로토스 상대의 기본 시작.'},
+{n:'9발업 저글링',sum:'9 인구에 스포닝풀, 가스 100을 모아 저글링 이동 속도(발업)를 먼저 연구하는 저저전 빌드.',steps:['스포닝풀','가스','오버로드','저글링 3쌍','가스 100 모이면 저글링 발업 연구','발업 저글링으로 상대 드론 압박, 그 뒤 앞마당'],pros:['저저전 초반 저글링 싸움에서 유리','빠른 발업 저글링은 견제력이 높음','상대 실수를 바로 응징 가능'],cons:['드론이 적어 자원이 부족해짐','상대가 성큰으로 막으면 손해','저글링 컨트롤이 필요함'],tip:'저저전은 초반 저글링 싸움에서 지면 바로 끝납니다. 발업 끝나기 전엔 무리하게 싸우지 말고, 발업 후 상대 드론을 노리세요.',when:'저그 대 저그에서.'},
+{n:'4드론 저글링',sum:'게임 시작하자마자 스포닝풀을 지어 저글링 6마리로 바로 쳐들어가는 초고속 러시.',steps:['미네랄 200 모이면 바로 스포닝풀','라바 3개로 저글링 3쌍','저글링이 나오면 바로 상대 본진으로','드론 몇 기도 같이 데려가면 더 강함','이후 드론 생산, 오버로드'],pros:['가장 빠른 공격. 상대가 모르면 그대로 끝남','빌드가 아주 짧아 외우기 쉬움','상대의 정찰 습관을 깨뜨릴 수 있음'],cons:['막히면 경제 차이로 사실상 패배','테란 벙커, 프로토스 질럿+일꾼 방어에 막히기 쉬움','올인이라 연습 효과가 적음'],tip:'일꾼보다 일꾼을 지키려 달려드는 유닛을 먼저 노리세요. 저글링은 여러 방향에서 감싸야 강합니다.',when:'깜짝 승리를 노릴 때. 자주 쓰면 읽힙니다.'},
+{n:'3해처리 뮤탈',sum:'해처리 3개로 자원을 받치며 뮤탈리스크를 한 번에 모아 테란 본진을 흔드는 저테전 대표 빌드.',steps:['오버로드','해처리 (앞마당)','스포닝풀','가스','레어','3번째 해처리','스파이어','뮤탈 9~11기를 한 번에 생산해 견제'],pros:['뮤탈의 기동력으로 상대를 계속 흔들 수 있음','테란이 터렛·병력을 본진에 묶게 만듦','성공하면 큰 이득 + 시간 벌기'],cons:['뭉쳐 다니는 뮤탈 컨트롤이 어려움','마린·메딕이 많으면 뮤탈이 쉽게 녹음','뮤탈을 다 잃으면 지상군이 부족해짐'],tip:'뮤탈은 한 마리씩 나오게 하지 말고 반드시 동시에 모아 출발하세요. 터렛이 많은 곳은 피하고 SCV와 메딕을 노립니다.',when:'테란 상대로 주도권을 잡고 싶을 때.'},
+{n:'3해처리 히드라',sum:'해처리 3개에서 히드라리스크를 쏟아내 업그레이드가 끝나는 타이밍에 대규모로 공격하는 빌드.',steps:['오버로드','해처리 (앞마당)','스포닝풀','가스','3번째 해처리','히드라리스크 덴','히드라 이동속도·사거리 업그레이드','히드라 대량 생산 후 공격'],pros:['히드라는 지상·공중 다 공격해 대응 범위가 넓음','프로토스의 커세어·질럿을 잘 상대함','물량으로 밀어붙이기 쉬움'],cons:['리버·하이템플러(사이오닉 스톰)에 크게 당함','업그레이드 전에 싸우면 손해','디텍터 없는 상태에선 다크템플러에 취약'],tip:'히드라는 뭉치면 스톰 한 방에 녹아요. 넓게 펼쳐서 싸우고, 다크 템플러 대비로 오버로드를 병력과 함께 다니게 하세요.',when:'프로토스 상대로 힘 싸움을 하고 싶을 때.'},
+{n:'2게이트 질럿',sum:'게이트웨이 두 개에서 질럿을 계속 뽑아 초반부터 압박하는 가장 쉬운 프로토스 빌드.',steps:['파일런','게이트웨이','두 번째 게이트웨이','질럿','파일런','질럿 계속 생산, 4~5기 모이면 공격','공격하는 동안 가스 → 사이버네틱스 코어'],pros:['질럿은 튼튼하고 다루기 쉬움','저그 초반 저글링을 압도','공격하며 상대 빌드를 정찰하는 효과'],cons:['가스·테크가 늦어 중반이 약함','성큰·벙커가 지어지면 뚫기 어려움','멀티가 늦음'],tip:'질럿은 드론이나 일꾼을 노릴 때 가장 큰 이득을 봐요. 상대 방어 건물에 무작정 부딪히지 마세요.',when:'저그·프로토스 상대로 시원하게 시작하고 싶을 때.'},
+{n:'포지 더블',sum:'포지와 포톤캐논으로 앞마당을 지키며 빠르게 넥서스를 늘리는 프로토스의 저그전 표준.',steps:['파일런 (앞마당 입구)','포지','넥서스 (앞마당)','포톤캐논 1~2개','게이트웨이','가스 → 사이버네틱스 코어 → 커세어 또는 질럿'],pros:['저그의 빠른 저글링을 캐논으로 안전하게 막음','앞마당이 빨라 자원에서 밀리지 않음','공격력 업그레이드를 일찍 시작 가능'],cons:['건물 배치(심시티)를 잘못하면 저글링이 그냥 들어옴','초반 유닛이 적어 정찰 저글링을 못 잡음','4드론 같은 극초반 러시엔 캐논이 늦을 수 있음'],tip:'파일런·포지·게이트웨이를 앞마당 입구에 벽처럼 붙여 지어 길목을 좁혀 두세요. 캐논은 그 벽 뒤에.',when:'저그 상대로 안정적으로 시작하고 싶을 때.'},
+{n:'원게이트 드라군 → 21넥',sum:'드라군 몇 기로 테란 초반을 견제하며 21 인구에 앞마당 넥서스를 올리는 프테전 기본.',steps:['파일런','게이트웨이','가스','사이버네틱스 코어','파일런','드라군 + 드라군 사거리 업그레이드','넥서스 (앞마당)','게이트웨이 추가, 로보틱스 또는 시타델'],pros:['드라군 사거리 업그레이드로 벌처·마린을 잘 상대','앞마당이 안정적','프테전 대부분의 빌드가 여기서 출발'],cons:['탱크가 시즈하면 드라군만으론 뚫기 어려움','스파이더 마인에 드라군이 한 번에 터질 수 있음','넥서스 타이밍에 공격받으면 병력이 얇음'],tip:'드라군을 마인 위로 보내지 마세요. 옵저버를 빨리 뽑으면 마인과 상대 빌드를 다 볼 수 있습니다.',when:'테란 상대의 기본 시작.'},
+{n:'원게이트 다크 템플러',sum:'투명 유닛 다크 템플러를 일찍 만들어 상대가 감지할 수단이 없을 때 일꾼과 병력을 쓸어버리는 빌드.',steps:['파일런','게이트웨이','가스','사이버네틱스 코어','시타델 오브 아둔','템플러 아카이브','다크 템플러 2기 생산 → 상대 본진·앞마당으로'],pros:['상대가 대비 못 하면 일꾼이 전멸해 사실상 승리','막혀도 상대가 디텍터에 자원을 쓰게 만듦','이후 하이템플러로 자연스럽게 연결'],cons:['정찰당하면 터렛·캐논·옵저버로 쉽게 막힘','테크에 자원을 많이 써서 병력이 적음','실패하면 상대에게 큰 시간 여유를 줌'],tip:'다크 템플러를 만드는 동안 상대 정찰 일꾼을 본진 안쪽에 못 들어오게 하세요. 템플러 아카이브를 들키면 대비합니다.',when:'상대가 정찰을 소홀히 할 때.'}
+],
+gloss:[['인구수','현재 유닛이 차지한 칸 수. 빌드의 숫자는 대부분 이것.'],['서플라이 / 오버로드 / 파일런','종족별 인구수를 늘려주는 것. 부족하면 유닛을 못 뽑는다.'],['앞마당','본진 바로 앞의 두 번째 자원 지역.'],['멀티 / 더블','자원 지역에 기지를 하나 더 늘리는 것. 더블 = 빠른 앞마당.'],['가스','베스핀 가스. 고급 유닛·업그레이드에 필요한 두 번째 자원.'],['테크','상위 건물을 올려 더 좋은 유닛을 쓸 수 있게 되는 것.'],['러시','초반에 빠르게 공격해 끝내거나 큰 이득을 보려는 전략.'],['올인','모든 걸 공격에 건 전략. 막히면 지는 경우가 많다.'],['견제','상대 일꾼이나 약한 곳을 조금씩 쳐서 손해를 주는 것.'],['정찰','상대가 뭘 하는지 살펴보는 것. 일꾼이나 유닛을 보낸다.'],['디텍터','투명 유닛을 보는 수단. 터렛·스포어·캐논·옵저버·오버로드 등.'],['업그레이드 (사업)','연구로 유닛을 강화하는 것. 사거리 업그레이드 = 사업.'],['타이밍','상대보다 내가 강한 짧은 순간. 그때 공격한다.'],['심시티','건물을 벽처럼 배치해 길을 막거나 좁히는 것.'],['컨트롤','전투 중 유닛을 직접 움직이는 손 기술.'],['드랍','수송선에 유닛을 태워 상대 기지 뒤쪽에 내리는 공격.']],
+tips:[['일꾼은 쉬지 않고','초반 승패의 대부분은 일꾼 수에서 갈립니다. 본진 건물이 놀고 있지 않은지 계속 확인하세요.'],['인구 막힘 금지','서플라이·오버로드·파일런은 인구가 다 차기 직전(남은 칸 2~4)에 미리 만들어 두세요.'],['정찰은 필수','상대가 뭘 하는지 알아야 빌드를 바꿀 수 있어요. 일꾼 하나로 9~12 인구 즈음 정찰을 보내세요.'],['자원은 쌓아두지 않기','미네랄이 500 넘게 쌓였다면 건물이나 유닛으로 바꿀 때가 지난 것입니다.'],['한 빌드부터 익히기','종족마다 빌드 하나를 골라 10판 정도 똑같이 해 보세요. 순서가 손에 익어야 상대를 볼 여유가 생깁니다.']]
+};
+const LANGS=['ko','en','zh-CN','zh-TW','ru','de','fr','pl','es','pt'];
+const cache={ko:KO};
+const STATIC={};document.querySelectorAll('[data-i]').forEach(e=>STATIC[e.dataset.i]=e.textContent);
+let L=KO,cur='ko';
 const st={r:'all',v:'all',d:0,q:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(s,o)=>String(s).replace(/\{(\w)\}/g,(m,k)=>o[k]);
+const u=k=>(L.ui&&L.ui[k])??KO.ui[k]??STATIC[k]??'';
 let done={};try{done=JSON.parse(localStorage.getItem('scDone')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('scDone',JSON.stringify(done))}catch(e){}};
-const vsTxt=v=>v.map(x=>'vs '+R[x]).join(' · ');
 const stars=d=>'★'.repeat(d)+'<i>'+'★'.repeat(3-d)+'</i>';
-const card=(b,i)=>{const k='b'+B.indexOf(b);const dn=done[k]||[];return `<details class="card" data-r="${b.r}" style="--c:${S[b.r]}"><summary><h3>${b.n}</h3><span class="open">펼치기</span><p class="sum">${b.sum}</p><div class="tags"><span class="tag rc">${R[b.r]}</span><span class="tag">${vsTxt(b.vs)}</span>${b.st.map(s=>`<span class="tag">${s}</span>`).join('')}<span class="tag stars" aria-label="난이도 ${['','쉬움','보통','어려움'][b.d]}">${stars(b.d)} ${['','쉬움','보통','어려움'][b.d]}</span></div></summary>
-<div class="body"><div><p class="bh">빌드 순서 <button class="reset" data-k="${k}">체크 지우기</button></p><ol class="steps">${b.steps.map((s,j)=>`<li data-k="${k}" data-j="${j}" class="${dn.includes(j)?'done':''}" role="checkbox" aria-checked="${dn.includes(j)}" tabindex="0"><span class="s">${s[0]}</span><span class="tx">${s[1]}</span></li>`).join('')}</ol></div>
-<div><div class="pc"><div class="pro"><h4>장점</h4><ul>${b.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="con"><h4>단점</h4><ul>${b.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-<div class="box"><b>언제 쓰나요?</b> ${b.when}</div><div class="box"><b>초보 팁</b> ${b.tip}</div></div></div></details>`};
+const card=i=>{const b=B[i],t=L.builds[i],k='b'+i,dn=done[k]||[];return `<details class="card" data-r="${b.r}"><summary><h3>${esc(t.n)}</h3><span class="open">${esc(u('open'))}</span><p class="sum">${esc(t.sum)}</p><div class="tags"><span class="tag rc">${esc(u(b.r))}</span><span class="tag">${b.vs.map(v=>esc(fmt(u('vsX'),{r:u(v)}))).join(' · ')}</span>${b.st.map(s=>`<span class="tag">${esc(L.styles[s])}</span>`).join('')}<span class="tag stars">${stars(b.d)} ${esc(u('d'+b.d))}</span></div></summary>
+<div class="body"><div><p class="bh">${esc(u('order'))} <button class="reset" data-k="${k}">${esc(u('reset'))}</button></p><ol class="steps">${t.steps.map((s,j)=>`<li data-k="${k}" data-j="${j}" class="${dn.includes(j)?'done':''}" role="checkbox" aria-checked="${dn.includes(j)}" tabindex="0"><span class="s">${esc(b.sup[j]??'→')}</span><span class="tx">${esc(s)}</span></li>`).join('')}</ol></div>
+<div><div class="pc"><div class="pro"><h4>${esc(u('pros'))}</h4><ul>${t.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="con"><h4>${esc(u('cons'))}</h4><ul>${t.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+<div class="box"><b>${esc(u('when'))}</b> ${esc(t.when)}</div><div class="box"><b>${esc(u('tip'))}</b> ${esc(t.tip)}</div></div></div></details>`};
 const list=document.getElementById('list');
 function render(){
  const q=st.q.trim().toLowerCase();
- const f=B.filter(b=>(st.r==='all'||b.r===st.r)&&(st.v==='all'||b.vs.includes(st.v))&&(!st.d||b.d===st.d)&&(!q||(b.n+b.u+b.sum+b.st.join('')).toLowerCase().includes(q)));
- list.innerHTML=f.length?f.map(card).join(''):'<div class="empty">조건에 맞는 빌드가 없어요. 필터를 바꿔 보세요.</div>';
- document.getElementById('ttl').textContent=(st.r==='all'?'모든':R[st.r])+' 빌드'+(st.v==='all'?'':' · vs '+R[st.v]);
- document.getElementById('count').textContent=f.length+'개';
+ const idx=B.map((b,i)=>i).filter(i=>{const b=B[i],t=L.builds[i];return (st.r==='all'||b.r===st.r)&&(st.v==='all'||b.vs.includes(st.v))&&(!st.d||b.d===st.d)&&(!q||[t.n,t.sum,...t.steps,KO.builds[i].n].join(' ').toLowerCase().includes(q))});
+ list.innerHTML=idx.length?idx.map(card).join(''):`<div class="empty">${esc(u('empty'))}</div>`;
+ document.getElementById('ttl').textContent=st.r==='all'?u('allB'):fmt(u('raceB'),{r:u(st.r)})+(st.v==='all'?'':' · '+fmt(u('vsX'),{r:u(st.v)}));
+ if(st.r==='all'&&st.v!=='all')document.getElementById('ttl').textContent+=' · '+fmt(u('vsX'),{r:u(st.v)});
+ document.getElementById('count').textContent=fmt(u('count'),{n:idx.length});
 }
-['all','T','Z','P'].forEach(r=>document.getElementById('cnt-'+r).textContent='빌드 '+(r==='all'?B.length:B.filter(b=>b.r===r).length)+'개');
-document.getElementById('terms').innerHTML=G.map(g=>`<div class="term"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
+function apply(){
+ document.documentElement.lang=cur;document.title=u('title');
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=u(e.dataset.i));
+ ['all','T','Z','P'].forEach(r=>document.getElementById('cnt-'+r).textContent=fmt(u('cnt'),{n:r==='all'?B.length:B.filter(b=>b.r===r).length}));
+ document.querySelectorAll('#vs [data-v]:not([data-v=all])').forEach(b=>b.textContent=fmt(u('vsX'),{r:u(b.dataset.v)}));
+ document.getElementById('races').setAttribute('aria-label',u('races'));
+ const q=document.getElementById('q');q.placeholder=u('search');q.setAttribute('aria-label',u('search'));
+ document.getElementById('terms').innerHTML=L.gloss.map(g=>`<div class="term"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('');
+ document.getElementById('tips').innerHTML=L.tips.map(g=>`<div><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div>`).join('');
+ render();
+}
+const sel=document.getElementById('langSel');
+async function setLang(c){
+ if(!LANGS.includes(c))c='ko';
+ sel.value=c;
+ if(!cache[c]){try{const r=await fetch('lang/'+c+'.json');if(!r.ok)throw 0;cache[c]=await r.json()}catch(e){sel.value=cur;return}}
+ cur=c;L=cache[c];apply();
+ try{localStorage.setItem('scLang',c)}catch(e){}
+}
+sel.addEventListener('change',()=>setLang(sel.value));
 const grp=(id,key,attr,num)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=num?+b.dataset[attr]:b.dataset[attr];document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 grp('races','r','r');grp('vs','v','v');grp('df','d','d',1);
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
 const tog=li=>{const k=li.dataset.k,j=+li.dataset.j,a=done[k]||(done[k]=[]),i=a.indexOf(j);i<0?a.push(j):a.splice(i,1);li.classList.toggle('done',i<0);li.setAttribute('aria-checked',i<0);save()};
 list.addEventListener('click',e=>{const li=e.target.closest('.steps li');if(li)return tog(li);const r=e.target.closest('.reset');if(r){done[r.dataset.k]=[];save();r.closest('.body').querySelectorAll('.steps li').forEach(l=>{l.classList.remove('done');l.setAttribute('aria-checked','false')})}});
 list.addEventListener('keydown',e=>{const li=e.target.closest('.steps li');if(li&&(e.key===' '||e.key==='Enter')){e.preventDefault();tog(li)}});
-list.addEventListener('toggle',e=>{const o=e.target.querySelector('.open');if(o)o.textContent=e.target.open?'접기':'펼치기'},true);
-render();
+list.addEventListener('toggle',e=>{const o=e.target.querySelector&&e.target.querySelector('.open');if(o)o.textContent=e.target.open?u('close'):u('open')},true);
+apply();
+let start=null;try{start=localStorage.getItem('scLang')}catch(e){}
+if(!start){const n=(navigator.language||'ko').toLowerCase();start=n.startsWith('zh')?(/tw|hk|hant/.test(n)?'zh-TW':'zh-CN'):(LANGS.find(l=>n.startsWith(l))||'ko')}
+if(start!=='ko')setLang(start);
 }
 </script>
 </body>
