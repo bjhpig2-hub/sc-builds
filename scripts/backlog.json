@@ -3,7 +3,7 @@
 "items": [
 {"id":"z-1hatch-muta","race":"Z","vs":["Z"],"ko":"원해처리 뮤탈 (저저전)","hint":"9풀 또는 12풀 → 빠른 레어 → 스파이어, 저저전 뮤탈 싸움","done":true},
 {"id":"p-corsair-dt","race":"P","vs":["Z"],"ko":"커세어 다크 (프저전)","hint":"포지 더블 → 커세어로 오버로드 사냥 → 다크 템플러 견제","done":true},
-{"id":"t-mech-tvz","race":"T","vs":["Z"],"ko":"메카닉 테란 (테저전)","hint":"원배럭 더블 → 팩토리 다수, 골리앗·탱크·벌처 위주 운영","done":false},
+{"id":"t-mech-tvz","race":"T","vs":["Z"],"ko":"메카닉 테란 (테저전)","hint":"원배럭 더블 → 팩토리 다수, 골리앗·탱크·벌처 위주 운영","done":true},
 {"id":"z-12pool","race":"Z","vs":["P","Z"],"ko":"12풀 (안정형 저그 시작)","hint":"12 스포닝풀 → 11 가스 → 앞마당, 초반 러시에 안전한 시작","done":false},
 {"id":"p-2gate-dragoon-pvp","race":"P","vs":["P"],"ko":"투게이트 드라군 (프프전)","hint":"원게이트 코어 → 두 번째 게이트 → 드라군 사업, 프프전 초반 기본","done":false},
 {"id":"t-5fact-goliath","race":"T","vs":["P"],"ko":"5팩 타이밍 (테프전)","hint":"팩토리 더블 이후 팩토리 5개로 탱크·골리앗 물량 타이밍 러시","done":false},
