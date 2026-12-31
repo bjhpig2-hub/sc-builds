@@ -10,7 +10,7 @@
 {"id":"z-hydra-lurker-zvp","race":"Z","vs":["P"],"ko":"히드라 럴커 (저프전)","hint":"3해처리 → 히드라 → 럴커 섞어 질럿·드라군 상대","done":false},
 {"id":"p-nexus-first","race":"P","vs":["T"],"ko":"선넥 더블 (프테전)","hint":"파일런 → 게이트 전에 앞마당 넥서스, 빠른 경제","done":false},
 {"id":"t-2port-wraith","race":"T","vs":["T"],"ko":"투스타 레이스 (테테전)","hint":"원팩 이후 스타포트 2개, 레이스 클로킹으로 견제","done":false},
-{"id":"z-overpool","race":"Z","vs":["T","P"],"ko":"오버풀 (9오버 9풀)","hint":"9 오버로드 직후 스포닝풀, 12앞과 9풀의 중간 안정형","done":false},
+{"id":"z-overpool","race":"Z","vs":["T","P"],"ko":"오버풀 (9오버 9풀)","hint":"9 오버로드 직후 스포닝풀, 12앞과 9풀의 중간 안정형","done":true},
 {"id":"p-corsair-reaver","race":"P","vs":["Z"],"ko":"커세어 리버 (프저전)","hint":"포지 더블 → 커세어로 제공권 → 셔틀 리버 견제","done":false},
 {"id":"t-1rax-1fact-fe","race":"T","vs":["Z"],"ko":"원배럭 원팩 더블 (테저전)","hint":"배럭 → 팩토리 → 앞마당, 벌처로 정찰·견제 후 바이오닉/메카닉 선택","done":false},
 {"id":"z-5hatch-hydra","race":"Z","vs":["P"],"ko":"5해처리 히드라 (저프전)","hint":"멀티를 넓게 먹고 히드라 대규모 운영","done":false},
