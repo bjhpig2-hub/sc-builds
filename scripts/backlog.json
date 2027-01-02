@@ -7,7 +7,7 @@
 {"id":"z-12pool","race":"Z","vs":["P","Z"],"ko":"12풀 (안정형 저그 시작)","hint":"12 스포닝풀 → 11 가스 → 앞마당, 초반 러시에 안전한 시작","done":true},
 {"id":"p-2gate-dragoon-pvp","race":"P","vs":["P"],"ko":"투게이트 드라군 (프프전)","hint":"원게이트 코어 → 두 번째 게이트 → 드라군 사업, 프프전 초반 기본","done":true},
 {"id":"t-5fact-timing-tvp","race":"T","vs":["P"],"ko":"5팩 타이밍 (테프전)","hint":"팩토리 더블 이후 팩토리 5개, +1 업그레이드와 탱크·벌처 물량으로 세 번째 넥서스 타이밍 공격","done":true},
-{"id":"z-hydra-lurker-zvp","race":"Z","vs":["P"],"ko":"히드라 럴커 (저프전)","hint":"3해처리 → 히드라 → 럴커 섞어 질럿·드라군 상대","done":false},
+{"id":"z-hydra-lurker-zvp","race":"Z","vs":["P"],"ko":"히드라 럴커 (저프전)","hint":"3해처리 → 히드라 → 럴커 섞어 질럿·드라군 상대","done":true},
 {"id":"p-nexus-first","race":"P","vs":["T"],"ko":"선넥 더블 (프테전)","hint":"파일런 → 게이트 전에 앞마당 넥서스, 빠른 경제","done":true},
 {"id":"t-2port-wraith","race":"T","vs":["T"],"ko":"투스타 레이스 (테테전)","hint":"원팩 이후 스타포트 2개, 레이스 클로킹으로 견제","done":false},
 {"id":"z-overpool","race":"Z","vs":["T","P"],"ko":"오버풀 (9오버 9풀)","hint":"9 오버로드 직후 스포닝풀, 12앞과 9풀의 중간 안정형","done":true},
